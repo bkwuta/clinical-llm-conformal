@@ -84,7 +84,7 @@ def _validate_config(config: dict) -> tuple[str, str]:
             if set(domains) & UNVERIFIED_DOMAINS:
                 raise ValueError(
                     "Stage 6E does not include retrospective diagnoses/prescriptions. "
-                    "Use the existing exploratory run_clinical_domains.py instead."
+                    "For the historical exploratory workflow, use run_clinical_domains.py from tag clinical-framework-v1.0.0 instead."
                 )
     return provider, prompt_provider
 

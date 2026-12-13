@@ -1,10 +1,10 @@
-# Clinical Data Framework v1 — orchestration integration candidate
+# Clinical Data Framework v1 — maintained release candidate
 
-This is an additive package for the existing clinical-llm-conformal repository. It does not replace PRE-A–K or EXP-A–C2. The orchestrator calls the existing acquisition and integration scripts, verifies recorded SHA-256 provenance, and refuses to overwrite existing stage directories. Invalid or partial releases require manual recovery rather than automatic repair.
+This release consolidates PRE-A–K. Historical EXP-A–C2 scripts remain available in the clinical-framework-v1.0.0 Git tag. The orchestrator calls the existing acquisition and integration scripts, verifies recorded SHA-256 provenance, and refuses to overwrite existing stage directories. Invalid or partial releases require manual recovery rather than automatic repair.
 
 ## First acceptance test (read-only)
 
-From the repository root, after extracting the ZIP:
+From the repository root, after applying the release patch:
 
 ```bash
 uv run python -m pytest tests/test_clinical_pipeline.py -q
@@ -22,10 +22,10 @@ The original cohort parquet and validated temporal cohort parquet are prerequisi
 Use `scripts/run_clinical_experiment.py` with `--group-schema` pointing to a YAML in `configs/groups/`. Existing examples include tissue_perfusion_v1.yaml, organ_system_v1.yaml and source_v1.yaml. Group selectors include canonical feature IDs, broad/fine groups, sources, layers, components and existing time windows. Prefer exclusive groups with remainder handling to preserve unmatched blocks. Use the generated feature and block catalogs to select actual identifiers. Grouping cannot recreate excluded observations or split an already aggregated block arbitrarily.
 
 ```bash
-uv run python scripts/run_clinical_experiment.py --cohort-name clinicrealm_200 --cutoff-hours 24 --group-schema configs/groups/tissue_perfusion_v1.yaml --method audit --run-name prek_perfusion_audit_v1 --export-assignments
+uv run python scripts/run_clinical_experiment.py --cohort-name clinicrealm_200 --cutoff-hours 24 --group-schema configs/groups/tissue_perfusion_v1.yaml --method audit --run-name release101_perfusion_audit --export-assignments
 ```
 
-Audit needs no LLM. For baseline, DBSA or retention, run the established single-slot Qwen configuration A, then use `--method baseline` with `--retain`, `--method dbsa` with `--repeats`, or `--method retention` with `--subsets`. See the existing PRE_K_CUSTOM_GROUPS.md for examples. All pilot results are development-only; independent calibration and evaluation are separate research work.
+Audit needs no LLM. For baseline, DBSA or retention, run the established single-slot Qwen configuration A, then use `--method baseline` with `--retain`, `--method dbsa` with `--repeats`, or `--method retention` with `--subsets`. Use the YAML examples in configs/groups/; use --help for options. All pilot results are development-only; independent calibration and evaluation are separate research work.
 
 ## New cohort execution (not yet integration validated)
 
@@ -33,4 +33,4 @@ Provide original and temporal cohort manifests using the existing validated coho
 
 ## Validation and limitations
 
-Seven synthetic orchestration tests passed in the packaging environment: dry-run child suppression, checksum corruption detection, remote opt-in and budget checks, release checksum validation, unsafe artifact name rejection and partial raw failure. Real-data compatibility is pending the first acceptance test. The existing PRE-K tests, audit and three inference modes passed on the user's environment. The storage guard checks the expected DATA mount UUID and options, not physical health. Back up clinical checkpoints before any repair or full-drive scan; keep patient-level data local. No new BigQuery or LLM calls were made during packaging.
+Seven synthetic orchestration tests passed in the packaging environment: dry-run child suppression, checksum corruption detection, remote opt-in and budget checks, release checksum validation, unsafe artifact name rejection and partial raw failure. The original v1.0.0 dry-run verified all 14 stages on the existing cohort. Repeat the offline audit and dry-run after the cleanup, when the SSD is available. The existing PRE-K tests, audit and three inference modes passed on the user's environment. The storage guard checks the expected DATA mount UUID and options, not physical health. Back up clinical checkpoints before any repair or full-drive scan; keep patient-level data local. No new BigQuery or LLM calls were made during packaging.

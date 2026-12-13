@@ -1,7 +1,7 @@
 [project]
 name = "clinical-llm-conformal"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.1"
+description = "Canonical clinical preprocessing and configurable local LLM research experiments"
 readme = "README.md"
 authors = [
     { name = "Bo Ki Wong", email = "bwong.nyc@gmail.com" }

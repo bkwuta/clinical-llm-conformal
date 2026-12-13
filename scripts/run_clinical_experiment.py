@@ -5,8 +5,9 @@ from pathlib import Path
 from collections import Counter, defaultdict
 import pandas as pd
 import numpy as np
-import run_exp_a_baseline_v1 as A
-import run_exp_b_dbsa_v1 as B
+from clinical_llm_conformal.experiments import core as A
+from clinical_llm_conformal.experiments import sensitivity as B
+from clinical_llm_conformal.experiments import runtime as C2
 from clinical_llm_conformal import custom_groups as G
 
 KEY=['subject_id','hadm_id']
@@ -142,14 +143,13 @@ def main():
             A.require(isinstance(name,str) and G.NAME.fullmatch(name) and name!='full' and isinstance(gs,list) and all(isinstance(g,str) for g in gs) and len(set(gs))==len(gs) and set(gs)<=set(names),'Invalid subset'); subsets[name]=set(gs)
     A.require(a.retain is None or len(set(a.retain))==len(a.retain) and set(a.retain)<=set(names),'Unknown or duplicate retained group')
     conditions,tasks=build_plan(selected,names,a.method,a.retain,subsets,a.cutoff_hours)
-    config={'release':'pre_k_v1','method':a.method,'view':a.view,'schema':schema,'group_names':names,'retain':a.retain,'subsets':{n:sorted(v) for n,v in subsets.items()},'repeats':a.repeats,'permutations':a.permutations,'selected_keys_sha256':A.digest([list(k) for k in keys]),'selected_admissions':len(keys),'cutoff_hours':a.cutoff_hours,'provenance':provenance,'code_sha256':{Path(x).name:A.sha(x) for x in [__file__,G.__file__,A.__file__,B.__file__]},'reuse_exp_a':a.reuse_exp_a}
+    config={'release':'pre_k_v1.0.1','method':a.method,'view':a.view,'schema':schema,'group_names':names,'retain':a.retain,'subsets':{n:sorted(v) for n,v in subsets.items()},'repeats':a.repeats,'permutations':a.permutations,'selected_keys_sha256':A.digest([list(k) for k in keys]),'selected_admissions':len(keys),'cutoff_hours':a.cutoff_hours,'provenance':provenance,'code_sha256':{Path(x).name:A.sha(x) for x in [__file__,G.__file__,A.__file__,B.__file__,C2.__file__]},'reuse_exp_a':a.reuse_exp_a}
     out=base/'experiments/custom_groups'/a.run_name; out.mkdir(parents=True,exist_ok=True)
     with (out/'run.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         c=None; runtime=None; old=None
         if a.method!='audit':
-            import run_exp_c2_retention_refinement_v1 as C2
-            ref=a.inference_reference or base/'experiments/exp_a/qwen4_baseline_v1/manifest.json'; prev=ref.parent; c=A.read_json(ref); A.require(c['renderer_sha256']==A.sha(A.renderer.__file__) and c['runner_sha256']==A.sha(A.__file__) and c['system_prompt']==A.SYSTEM and c['task_template']==A.TASK and c['send_seed'] and c['release']=='exp_a_baseline_v1' and c['thinking_requested'] is False,'EXP-A provenance mismatch')
+            ref=a.inference_reference or base/'experiments/exp_a/qwen4_baseline_v1/manifest.json'; prev=ref.parent; c=A.read_json(ref); A.require(c['renderer_sha256']==A.sha(A.renderer.__file__) and c['runner_sha256']==A.LEGACY_EXP_A_SHA256 and c['system_prompt']==A.SYSTEM and c['task_template']==A.TASK and c['send_seed'] and c['release']=='exp_a_baseline_v1' and c['thinking_requested'] is False,'EXP-A provenance mismatch')
             A.require(A.read_json(prev/'summary.json')['status']=='PASS_DEVELOPMENT_ONLY','Incomplete reference EXP-A')
             config['reference_manifest_sha256']=A.sha(ref)
             if a.reuse_exp_a:

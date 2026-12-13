@@ -1,6 +1,6 @@
 """PRE-K synthetic tests. No private data or actual GPU required.
 
-The test uses the installed canonical catalog and original EXP-A/B/C2 helpers.
+The test uses the installed canonical catalog and shared experiment helpers.
 Parquet reads are mocked with pandas frames so it runs without a parquet engine.
 """
 import contextlib
@@ -21,7 +21,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT/'scripts'))
 sys.path.insert(0, str(PROJECT/'src'))
 import run_clinical_experiment as R
-import run_exp_c2_retention_refinement_v1 as C2
+from clinical_llm_conformal.experiments import runtime as C2
 from clinical_llm_conformal import custom_groups as G
 A = R.A
 
@@ -124,7 +124,7 @@ class EndToEnd(unittest.TestCase):
                 summary={'status':'PASS_DEVELOPMENT_ONLY','eligible_admissions':3,'input_sha256':{str(p.resolve()):A.sha(p) for p in (Path(A.renderer.__file__),m,catalog)},'output_sha256':{p.name:A.sha(p) for p in f.iterdir()}}
                 A.atomic_json(f/'summary.json',summary)
                 prev=base/'experiments/exp_a/qwen4_baseline_v1'; prev.mkdir(parents=True)
-                c={'release':'exp_a_baseline_v1','renderer_sha256':A.sha(A.renderer.__file__),'runner_sha256':A.sha(A.__file__),'freeze_summary_sha256':A.sha(f/'summary.json'),'system_prompt':A.SYSTEM,'task_template':A.TASK,'model':'mock','base_url':f'http://127.0.0.1:{server.server_port}/v1','seed':20261213,'send_seed':True,'max_tokens':768,'response_format':'json_object','thinking_requested':False,'generation':{'stochastic':{'temperature':.7,'top_p':.95,'top_k':40,'min_p':.02}},'advertised_model':{'id':'mock','meta':{'n_ctx':131072}}}
+                c={'release':'exp_a_baseline_v1','renderer_sha256':A.sha(A.renderer.__file__),'runner_sha256':A.LEGACY_EXP_A_SHA256,'freeze_summary_sha256':A.sha(f/'summary.json'),'system_prompt':A.SYSTEM,'task_template':A.TASK,'model':'mock','base_url':f'http://127.0.0.1:{server.server_port}/v1','seed':20261213,'send_seed':True,'max_tokens':768,'response_format':'json_object','thinking_requested':False,'generation':{'stochastic':{'temperature':.7,'top_p':.95,'top_k':40,'min_p':.02}},'advertised_model':{'id':'mock','meta':{'n_ctx':131072}}}
                 A.atomic_json(prev/'manifest.json',c); A.atomic_json(prev/'summary.json',{'status':'PASS_DEVELOPMENT_ONLY'})
                 db=A.open_db(prev/'predictions.sqlite')
                 for r in records[:2]:
