@@ -1,0 +1,32 @@
+schema_version: 1
+
+mimic:
+  version: "3.1"
+  root: /data/mimiciv
+
+cohort:
+  path: /data/mimiciv/cohorts/clinicrealm_200.parquet
+
+observation:
+  anchor: icu_admission
+
+  cutoff_hours: 24
+
+  include_pre_icu: true
+  include_pre_admission_ed: false
+
+  encounter_scope: focal_hospital_admission
+
+  cutoff_boundary: exclusive
+
+  icu_stay_selection: first
+
+  availability_policy: strict
+  retain_unverified: true
+
+  require_in_icu_at_cutoff: false
+
+output:
+  root: /data/mimiciv/derived/temporal_clinical
+
+  cohort_name: clinicrealm_200
