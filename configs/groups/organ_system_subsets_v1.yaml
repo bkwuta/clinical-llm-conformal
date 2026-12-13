@@ -1,0 +1,5 @@
+# Retention arms for organ_system_v1; full custom schema is added automatically.
+empty: []
+cardiopulmonary_only: [cardiopulmonary]
+three_systems: [patient_background, cardiopulmonary, renal_and_fluid]
+with_interventions: [patient_background, cardiopulmonary, renal_and_fluid, interventions]

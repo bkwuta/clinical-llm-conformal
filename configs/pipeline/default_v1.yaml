@@ -1,0 +1,12 @@
+# Existing cohort and temporal cohort manifests must be provided by cohort selection.
+data_root: /data/mimiciv
+acquisition_tools: ~/private-tools
+billing_project: null
+# Explicit per-stage limits, in GiB; null disables that stage's remote execution.
+maximum_billed_gib:
+  chart_raw: null
+  lab_raw: null
+  icu_raw: null
+  history_raw: null
+  medication_raw: null
+minimum_free_gib: 20

@@ -1,0 +1,3 @@
+# Use with --group-schema broad. These are the unchanged EXP-C2 frozen arms.
+dbsa13: [demographics_admission, laboratory, medications, neurological, skin_functional, renal_function, metabolic, fluid_status, hematology, anthropometrics, hemodynamics, procedures_support, gastrointestinal]
+clinical8: [demographics_admission, hemodynamics, respiratory, neurological, renal_function, metabolic, acid_base, hematology]

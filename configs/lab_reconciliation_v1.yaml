@@ -1,0 +1,86 @@
+schema_version: 1
+release: lab_integration_v1
+value_atol: 1.0e-09
+pairs:
+- analyte: potassium
+  chart_itemid: 227442
+  lab_itemids:
+  - 50971
+  canonical_unit: mEq/L
+- analyte: chloride
+  chart_itemid: 220602
+  lab_itemids:
+  - 50902
+  canonical_unit: mEq/L
+- analyte: sodium
+  chart_itemid: 220645
+  lab_itemids:
+  - 50983
+  canonical_unit: mEq/L
+- analyte: bun
+  chart_itemid: 225624
+  lab_itemids:
+  - 51006
+  canonical_unit: mg/dL
+- analyte: creatinine
+  chart_itemid: 220615
+  lab_itemids:
+  - 50912
+  canonical_unit: mg/dL
+- analyte: bicarbonate
+  chart_itemid: 227443
+  lab_itemids:
+  - 50882
+  canonical_unit: mEq/L
+- analyte: anion_gap
+  chart_itemid: 227073
+  lab_itemids:
+  - 50868
+  canonical_unit: mEq/L
+- analyte: hemoglobin
+  chart_itemid: 220228
+  lab_itemids:
+  - 51222
+  - 50811
+  canonical_unit: g/dL
+- analyte: platelets
+  chart_itemid: 227457
+  lab_itemids:
+  - 51265
+  canonical_unit: K/uL
+- analyte: wbc
+  chart_itemid: 220546
+  lab_itemids:
+  - 51301
+  canonical_unit: K/uL
+- analyte: magnesium
+  chart_itemid: 220635
+  lab_itemids:
+  - 50960
+  canonical_unit: mg/dL
+- analyte: phosphate
+  chart_itemid: 225677
+  lab_itemids:
+  - 50970
+  canonical_unit: mg/dL
+- analyte: pt
+  chart_itemid: 227465
+  lab_itemids:
+  - 51274
+  canonical_unit: s
+- analyte: ptt
+  chart_itemid: 227466
+  lab_itemids:
+  - 51275
+  canonical_unit: s
+- analyte: inr
+  chart_itemid: 227467
+  lab_itemids:
+  - 51237
+  canonical_unit: '1'
+baseline_sha256:
+  clinical_features.yaml: b147b10ee3eac43e6f710b3a29e84aad594862da72db07c9c9910eee39457f2f
+  clinical_groups.yaml: 9787ef4c55de880cf6d11cb86c0e672390b8040e79a5c3dc2a4775f420c983a8
+  clinical_catalog.py: 8534f1b1fcd61d55683a2a4032e761a162fe6237b5e3362dc8896975da9186ef
+  canonical_events.py: d43ef97d23479bd9ee9b2501690a5d0991870a978357a383c1f1efe400d18f45
+  unit_conversion.py: a18696fad3845b0a360933cf787aa15f43d2c627b0769d4e00fa5d09976288d7

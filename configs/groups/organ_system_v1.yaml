@@ -1,0 +1,19 @@
+# Six groups, merging the 17 baseline groups without changing their summary blocks.
+# For expanded view, medical history and any unmatched evidence enter remainder.
+schema_version: 1
+name: organ_system_v1
+mode: exclusive
+unassigned: remainder
+groups:
+  patient_background:
+    - broad: [demographics_admission, anthropometrics]
+  cardiopulmonary:
+    - broad: [hemodynamics, respiratory]
+  renal_and_fluid:
+    - broad: [renal_function, fluid_status, electrolytes]
+  metabolic_status:
+    - broad: [metabolic, acid_base, temperature]
+  interventions:
+    - broad: [medications, procedures_support]
+  other_clinical_status:
+    - broad: [neurological, skin_functional, gastrointestinal, hematology, laboratory]

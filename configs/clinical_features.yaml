@@ -1,0 +1,2002 @@
+schema_version: 1
+mimic_version: '3.1'
+mimic_code_commit: e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2
+features:
+  heart_rate:
+    display_name: Heart Rate
+    value_type: numeric
+    canonical_unit: bpm
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220045
+      expected_label: Heart Rate
+      reference_concepts:
+      - measurement/urine_output_rate.sql
+      - measurement/vitalsign.sql
+      conversion: identity
+  systolic_bp:
+    display_name: Systolic Bp
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220179
+      expected_label: Non Invasive Blood Pressure systolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: noninvasive
+    - table: chartevents
+      itemid: 220050
+      expected_label: Arterial Blood Pressure systolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 225309
+      expected_label: ART BP Systolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 227243
+      expected_label: Manual Blood Pressure Systolic Right
+      reference_concepts: []
+      conversion: identity
+      method: manual
+    - table: chartevents
+      itemid: 224167
+      expected_label: Manual Blood Pressure Systolic Left
+      reference_concepts: []
+      conversion: identity
+      method: manual
+  diastolic_bp:
+    display_name: Diastolic Bp
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220180
+      expected_label: Non Invasive Blood Pressure diastolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: noninvasive
+    - table: chartevents
+      itemid: 220051
+      expected_label: Arterial Blood Pressure diastolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 225310
+      expected_label: ART BP Diastolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 224643
+      expected_label: Manual Blood Pressure Diastolic Left
+      reference_concepts: []
+      conversion: identity
+      method: manual
+    - table: chartevents
+      itemid: 227242
+      expected_label: Manual Blood Pressure Diastolic Right
+      reference_concepts: []
+      conversion: identity
+      method: manual
+  mean_bp:
+    display_name: Mean Bp
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220181
+      expected_label: Non Invasive Blood Pressure mean
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: noninvasive
+    - table: chartevents
+      itemid: 220052
+      expected_label: Arterial Blood Pressure mean
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 225312
+      expected_label: ART BP Mean
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+  temperature:
+    display_name: Temperature
+    value_type: numeric
+    canonical_unit: degC
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223761
+      expected_label: Temperature Fahrenheit
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: fahrenheit_to_celsius
+    - table: chartevents
+      itemid: 223762
+      expected_label: Temperature Celsius
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+  admission_weight:
+    display_name: Admission Weight
+    value_type: numeric
+    canonical_unit: kg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226531
+      expected_label: Admission Weight (lbs.)
+      reference_concepts: []
+      conversion: pounds_to_kg
+    - table: chartevents
+      itemid: 226512
+      expected_label: Admission Weight (Kg)
+      reference_concepts:
+      - demographics/weight_durations.sql
+      conversion: identity
+  height:
+    display_name: Height
+    value_type: numeric
+    canonical_unit: cm
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226707
+      expected_label: Height
+      reference_concepts:
+      - measurement/height.sql
+      conversion: inches_to_cm
+    - table: chartevents
+      itemid: 226730
+      expected_label: Height (cm)
+      reference_concepts:
+      - measurement/height.sql
+      conversion: identity
+  daily_weight:
+    display_name: Daily Weight
+    value_type: numeric
+    canonical_unit: kg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224639
+      expected_label: Daily Weight
+      reference_concepts:
+      - demographics/weight_durations.sql
+      conversion: identity
+  capillary_refill_left:
+    display_name: Capillary Refill Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224308
+      expected_label: Capillary Refill L
+      reference_concepts: []
+      conversion: unverified
+  capillary_refill_right:
+    display_name: Capillary Refill Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223951
+      expected_label: Capillary Refill R
+      reference_concepts: []
+      conversion: unverified
+  iabp_mean:
+    display_name: Iabp Mean
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224322
+      expected_label: IABP Mean
+      reference_concepts: []
+      conversion: identity
+  temperature_site:
+    display_name: Temperature Site
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224642
+      expected_label: Temperature Site
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  respiratory_rate:
+    display_name: Respiratory Rate
+    value_type: numeric
+    canonical_unit: insp/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220210
+      expected_label: Respiratory Rate
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+  respiratory_rate_set:
+    display_name: Respiratory Rate Set
+    value_type: numeric
+    canonical_unit: insp/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224688
+      expected_label: Respiratory Rate (Set)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  respiratory_rate_total:
+    display_name: Respiratory Rate Total
+    value_type: numeric
+    canonical_unit: insp/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224690
+      expected_label: Respiratory Rate (Total)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      - measurement/vitalsign.sql
+      conversion: identity
+  spo2:
+    display_name: Spo2
+    value_type: numeric
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220277
+      expected_label: O2 saturation pulseoxymetry
+      reference_concepts:
+      - measurement/bg.sql
+      - measurement/vitalsign.sql
+      conversion: identity
+  fio2:
+    display_name: Fio2
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223835
+      expected_label: Inspired O2 Fraction
+      reference_concepts:
+      - measurement/bg.sql
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  arterial_o2_saturation:
+    display_name: Arterial O2 Saturation
+    value_type: numeric
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220227
+      expected_label: Arterial O2 Saturation
+      reference_concepts: []
+      conversion: identity
+  arterial_ph:
+    display_name: Arterial Ph
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223830
+      expected_label: PH (Arterial)
+      reference_concepts: []
+      conversion: unverified
+  venous_ph:
+    display_name: Venous Ph
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220274
+      expected_label: PH (Venous)
+      reference_concepts: []
+      conversion: unverified
+  glucose_serum_chart:
+    display_name: Glucose Serum Chart
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220621
+      expected_label: Glucose (serum)
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  glucose_fingerstick:
+    display_name: Glucose Fingerstick
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 225664
+      expected_label: Glucose finger stick (range 70-100)
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  glucose_whole_blood_chart:
+    display_name: Glucose Whole Blood Chart
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226537
+      expected_label: Glucose (whole blood)
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  respiratory_rate_spontaneous:
+    display_name: Respiratory Rate Spontaneous
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224689
+      expected_label: Respiratory Rate (spontaneous)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+    - table: chartevents
+      itemid: 224422
+      expected_label: Spont RR
+      reference_concepts: []
+      conversion: unverified
+  oxygen_flow:
+    display_name: Oxygen Flow
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223834
+      expected_label: O2 Flow
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: identity
+  oxygen_device:
+    display_name: Oxygen Device
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226732
+      expected_label: O2 Delivery Device(s)
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: unverified
+  oxygen_flow_additional:
+    display_name: Oxygen Flow Additional
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227287
+      expected_label: O2 Flow (additional cannula)
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: identity
+  bipap_oxygen_flow:
+    display_name: Bipap Oxygen Flow
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227582
+      expected_label: BiPap O2 Flow
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: identity
+  peep_set:
+    display_name: Peep Set
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220339
+      expected_label: PEEP set
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  peep_total:
+    display_name: Peep Total
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224700
+      expected_label: Total PEEP Level
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  plateau_pressure:
+    display_name: Plateau Pressure
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224696
+      expected_label: Plateau Pressure
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  tidal_volume_set:
+    display_name: Tidal Volume Set
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224684
+      expected_label: Tidal Volume (set)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  tidal_volume_observed:
+    display_name: Tidal Volume Observed
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224685
+      expected_label: Tidal Volume (observed)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  tidal_volume_spontaneous:
+    display_name: Tidal Volume Spontaneous
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224686
+      expected_label: Tidal Volume (spontaneous)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  minute_ventilation:
+    display_name: Minute Ventilation
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224687
+      expected_label: Minute Volume
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  ventilator_flow:
+    display_name: Ventilator Flow
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224691
+      expected_label: Flow Rate (L/min)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  ventilator_type:
+    display_name: Ventilator Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223848
+      expected_label: Ventilator Type
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  ventilator_mode:
+    display_name: Ventilator Mode
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223849
+      expected_label: Ventilator Mode
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  ventilator_mode_hamilton:
+    display_name: Ventilator Mode Hamilton
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 229314
+      expected_label: Ventilator Mode (Hamilton)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  gcs_eye:
+    display_name: Gcs Eye
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220739
+      expected_label: GCS - Eye Opening
+      reference_concepts:
+      - measurement/gcs.sql
+      conversion: unverified
+  gcs_verbal:
+    display_name: Gcs Verbal
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223900
+      expected_label: GCS - Verbal Response
+      reference_concepts:
+      - measurement/gcs.sql
+      conversion: unverified
+  gcs_motor:
+    display_name: Gcs Motor
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223901
+      expected_label: GCS - Motor Response
+      reference_concepts:
+      - measurement/gcs.sql
+      conversion: unverified
+  rass:
+    display_name: Rass
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228096
+      expected_label: Richmond-RAS Scale
+      reference_concepts: []
+      conversion: unverified
+  consciousness:
+    display_name: Consciousness
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226104
+      expected_label: Level of Consciousness
+      reference_concepts: []
+      conversion: unverified
+  delirium_assessment:
+    display_name: Delirium Assessment
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228332
+      expected_label: Delirium assessment
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_inattention:
+    display_name: Cam Icu Inattention
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228301
+      expected_label: CAM-ICU Inattention
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 228336
+      expected_label: CAM-ICU Inattention
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 229325
+      expected_label: CAM-ICU Inattention
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_disorganized_thinking:
+    display_name: Cam Icu Disorganized Thinking
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228303
+      expected_label: CAM-ICU Disorganized thinking
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 228335
+      expected_label: CAM-ICU Disorganized thinking
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 229324
+      expected_label: CAM-ICU Disorganized thinking
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_altered_loc:
+    display_name: Cam Icu Altered Loc
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228334
+      expected_label: CAM-ICU Altered LOC
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_mental_status_change:
+    display_name: Cam Icu Mental Status Change
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228300
+      expected_label: CAM-ICU MS change
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 228337
+      expected_label: CAM-ICU MS Change
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 229326
+      expected_label: CAM-ICU MS Change
+      reference_concepts: []
+      conversion: unverified
+  pupil_response_left:
+    display_name: Pupil Response Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227288
+      expected_label: Pupil Response Left
+      reference_concepts: []
+      conversion: unverified
+  pupil_response_right:
+    display_name: Pupil Response Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227121
+      expected_label: Pupil Response Right
+      reference_concepts: []
+      conversion: unverified
+  pupil_size_left:
+    display_name: Pupil Size Left
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 230103
+      expected_label: Pupil Size - Left.
+      reference_concepts: []
+      conversion: unverified
+  pupil_size_right:
+    display_name: Pupil Size Right
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 230105
+      expected_label: Pupil Size - Right.
+      reference_concepts: []
+      conversion: unverified
+  chart_220048:
+    display_name: Chart 220048
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220048
+      expected_label: Heart Rhythm
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_224650:
+    display_name: Chart 224650
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224650
+      expected_label: Ectopy Type 1
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_224651:
+    display_name: Chart 224651
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224651
+      expected_label: Ectopy Frequency 1
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_226479:
+    display_name: Chart 226479
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226479
+      expected_label: Ectopy Type 2
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_226480:
+    display_name: Chart 226480
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226480
+      expected_label: Ectopy Frequency 2
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  lab_alveolar_arterial_gradient_50801:
+    display_name: Lab Alveolar Arterial Gradient 50801
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50801
+      expected_label: Alveolar-arterial Gradient
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_base_excess_50802:
+    display_name: Lab Base Excess 50802
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50802
+      expected_label: Base Excess
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_calculated_bicarbonate_whole_blood_50803:
+    display_name: Lab Calculated Bicarbonate Whole Blood 50803
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50803
+      expected_label: Calculated Bicarbonate, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_calculated_total_co2_50804:
+    display_name: Lab Calculated Total Co2 50804
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50804
+      expected_label: Calculated Total CO2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_carboxyhemoglobin_50805:
+    display_name: Lab Carboxyhemoglobin 50805
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50805
+      expected_label: Carboxyhemoglobin
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_chloride_whole_blood_50806:
+    display_name: Lab Chloride Whole Blood 50806
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50806
+      expected_label: Chloride, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_free_calcium_50808:
+    display_name: Lab Free Calcium 50808
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50808
+      expected_label: Free Calcium
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_glucose_50809:
+    display_name: Lab Glucose 50809
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50809
+      expected_label: Glucose
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_hematocrit_calculated_50810:
+    display_name: Lab Hematocrit Calculated 50810
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50810
+      expected_label: Hematocrit, Calculated
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_hemoglobin_50811:
+    display_name: Lab Hemoglobin 50811
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50811
+      expected_label: Hemoglobin
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_lactate_50813:
+    display_name: Lab Lactate 50813
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50813
+      expected_label: Lactate
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_methemoglobin_50814:
+    display_name: Lab Methemoglobin 50814
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50814
+      expected_label: Methemoglobin
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_o2_flow_50815:
+    display_name: Lab O2 Flow 50815
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50815
+      expected_label: O2 Flow
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_oxygen_50816:
+    display_name: Lab Oxygen 50816
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50816
+      expected_label: Oxygen
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_oxygen_saturation_50817:
+    display_name: Lab Oxygen Saturation 50817
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50817
+      expected_label: Oxygen Saturation
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_pco2_50818:
+    display_name: Lab Pco2 50818
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50818
+      expected_label: pCO2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_peep_50819:
+    display_name: Lab Peep 50819
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50819
+      expected_label: PEEP
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_ph_50820:
+    display_name: Lab Ph 50820
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50820
+      expected_label: pH
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_po2_50821:
+    display_name: Lab Po2 50821
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50821
+      expected_label: pO2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_potassium_whole_blood_50822:
+    display_name: Lab Potassium Whole Blood 50822
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50822
+      expected_label: Potassium, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_required_o2_50823:
+    display_name: Lab Required O2 50823
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50823
+      expected_label: Required O2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_sodium_whole_blood_50824:
+    display_name: Lab Sodium Whole Blood 50824
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50824
+      expected_label: Sodium, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_temperature_50825:
+    display_name: Lab Temperature 50825
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50825
+      expected_label: Temperature
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_alanine_aminotransferase_alt_50861:
+    display_name: Lab Alanine Aminotransferase Alt 50861
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50861
+      expected_label: Alanine Aminotransferase (ALT)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_albumin_50862:
+    display_name: Lab Albumin 50862
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50862
+      expected_label: Albumin
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_alkaline_phosphatase_50863:
+    display_name: Lab Alkaline Phosphatase 50863
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50863
+      expected_label: Alkaline Phosphatase
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_amylase_50867:
+    display_name: Lab Amylase 50867
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50867
+      expected_label: Amylase
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_anion_gap_50868:
+    display_name: Lab Anion Gap 50868
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50868
+      expected_label: Anion Gap
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_asparate_aminotransferase_ast_50878:
+    display_name: Lab Asparate Aminotransferase Ast 50878
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50878
+      expected_label: Asparate Aminotransferase (AST)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_bicarbonate_50882:
+    display_name: Lab Bicarbonate 50882
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50882
+      expected_label: Bicarbonate
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_bilirubin_direct_50883:
+    display_name: Lab Bilirubin Direct 50883
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50883
+      expected_label: Bilirubin, Direct
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_bilirubin_indirect_50884:
+    display_name: Lab Bilirubin Indirect 50884
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50884
+      expected_label: Bilirubin, Indirect
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_bilirubin_total_50885:
+    display_name: Lab Bilirubin Total 50885
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50885
+      expected_label: Bilirubin, Total
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_c_reactive_protein_50889:
+    display_name: Lab C Reactive Protein 50889
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50889
+      expected_label: C-Reactive Protein
+      reference_concepts:
+      - measurement/inflammation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_calcium_total_50893:
+    display_name: Lab Calcium Total 50893
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50893
+      expected_label: Calcium, Total
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_chloride_50902:
+    display_name: Lab Chloride 50902
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50902
+      expected_label: Chloride
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_creatine_kinase_ck_50910:
+    display_name: Lab Creatine Kinase Ck 50910
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50910
+      expected_label: Creatine Kinase (CK)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_creatine_kinase_mb_isoenzyme_50911:
+    display_name: Lab Creatine Kinase Mb Isoenzyme 50911
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50911
+      expected_label: Creatine Kinase, MB Isoenzyme
+      reference_concepts:
+      - measurement/cardiac_marker.sql
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_creatinine_50912:
+    display_name: Lab Creatinine 50912
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50912
+      expected_label: Creatinine
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_gamma_glutamyltransferase_50927:
+    display_name: Lab Gamma Glutamyltransferase 50927
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50927
+      expected_label: Gamma Glutamyltransferase
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_globulin_50930:
+    display_name: Lab Globulin 50930
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50930
+      expected_label: Globulin
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_glucose_50931:
+    display_name: Lab Glucose 50931
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50931
+      expected_label: Glucose
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_lactate_dehydrogenase_ld_50954:
+    display_name: Lab Lactate Dehydrogenase Ld 50954
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50954
+      expected_label: Lactate Dehydrogenase (LD)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_magnesium_50960:
+    display_name: Lab Magnesium 50960
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50960
+      expected_label: Magnesium
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_ntprobnp_50963:
+    display_name: Lab Ntprobnp 50963
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50963
+      expected_label: NTproBNP
+      reference_concepts:
+      - measurement/cardiac_marker.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_phosphate_50970:
+    display_name: Lab Phosphate 50970
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50970
+      expected_label: Phosphate
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_potassium_50971:
+    display_name: Lab Potassium 50971
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50971
+      expected_label: Potassium
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_protein_total_50976:
+    display_name: Lab Protein Total 50976
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50976
+      expected_label: Protein, Total
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_sodium_50983:
+    display_name: Lab Sodium 50983
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50983
+      expected_label: Sodium
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_troponin_i_51002:
+    display_name: Lab Troponin I 51002
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51002
+      expected_label: Troponin I
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_troponin_t_51003:
+    display_name: Lab Troponin T 51003
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51003
+      expected_label: Troponin T
+      reference_concepts:
+      - measurement/cardiac_marker.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_urea_nitrogen_51006:
+    display_name: Lab Urea Nitrogen 51006
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51006
+      expected_label: Urea Nitrogen
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_absolute_lymphocyte_count_51133:
+    display_name: Lab Absolute Lymphocyte Count 51133
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51133
+      expected_label: Absolute Lymphocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_atypical_lymphocytes_51143:
+    display_name: Lab Atypical Lymphocytes 51143
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51143
+      expected_label: Atypical Lymphocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_bands_51144:
+    display_name: Lab Bands 51144
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51144
+      expected_label: Bands
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_basophils_51146:
+    display_name: Lab Basophils 51146
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51146
+      expected_label: Basophils
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_d_dimer_51196:
+    display_name: Lab D Dimer 51196
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51196
+      expected_label: D-Dimer
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_eosinophil_count_51199:
+    display_name: Lab Eosinophil Count 51199
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51199
+      expected_label: Eosinophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_eosinophils_51200:
+    display_name: Lab Eosinophils 51200
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51200
+      expected_label: Eosinophils
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_fibrinogen_functional_51214:
+    display_name: Lab Fibrinogen Functional 51214
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51214
+      expected_label: Fibrinogen, Functional
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_granulocyte_count_51218:
+    display_name: Lab Granulocyte Count 51218
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51218
+      expected_label: Granulocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_hematocrit_51221:
+    display_name: Lab Hematocrit 51221
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51221
+      expected_label: Hematocrit
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_hemoglobin_51222:
+    display_name: Lab Hemoglobin 51222
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51222
+      expected_label: Hemoglobin
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_inr_pt_51237:
+    display_name: Lab Inr Pt 51237
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51237
+      expected_label: INR(PT)
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_lymphocytes_51244:
+    display_name: Lab Lymphocytes 51244
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51244
+      expected_label: Lymphocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_lymphocytes_percent_51245:
+    display_name: Lab Lymphocytes Percent 51245
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51245
+      expected_label: Lymphocytes, Percent
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_mch_51248:
+    display_name: Lab Mch 51248
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51248
+      expected_label: MCH
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_mchc_51249:
+    display_name: Lab Mchc 51249
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51249
+      expected_label: MCHC
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_mcv_51250:
+    display_name: Lab Mcv 51250
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51250
+      expected_label: MCV
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_metamyelocytes_51251:
+    display_name: Lab Metamyelocytes 51251
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51251
+      expected_label: Metamyelocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_monocyte_count_51253:
+    display_name: Lab Monocyte Count 51253
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51253
+      expected_label: Monocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_monocytes_51254:
+    display_name: Lab Monocytes 51254
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51254
+      expected_label: Monocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_neutrophils_51256:
+    display_name: Lab Neutrophils 51256
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51256
+      expected_label: Neutrophils
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_nucleated_red_cells_51257:
+    display_name: Lab Nucleated Red Cells 51257
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51257
+      expected_label: Nucleated Red Cells
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_platelet_count_51265:
+    display_name: Lab Platelet Count 51265
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51265
+      expected_label: Platelet Count
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_pt_51274:
+    display_name: Lab Pt 51274
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51274
+      expected_label: PT
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_ptt_51275:
+    display_name: Lab Ptt 51275
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51275
+      expected_label: PTT
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_rdw_51277:
+    display_name: Lab Rdw 51277
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51277
+      expected_label: RDW
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_red_blood_cells_51279:
+    display_name: Lab Red Blood Cells 51279
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51279
+      expected_label: Red Blood Cells
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_thrombin_51297:
+    display_name: Lab Thrombin 51297
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51297
+      expected_label: Thrombin
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_wbc_count_51300:
+    display_name: Lab Wbc Count 51300
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51300
+      expected_label: WBC Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_white_blood_cells_51301:
+    display_name: Lab White Blood Cells 51301
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51301
+      expected_label: White Blood Cells
+      reference_concepts:
+      - measurement/blood_differential.sql
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_white_blood_cells_51755:
+    display_name: Lab White Blood Cells 51755
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51755
+      expected_label: White Blood Cells
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_specimen_type_52033:
+    display_name: Lab Specimen Type 52033
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52033
+      expected_label: Specimen Type
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_absolute_basophil_count_52069:
+    display_name: Lab Absolute Basophil Count 52069
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52069
+      expected_label: Absolute Basophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_absolute_eosinophil_count_52073:
+    display_name: Lab Absolute Eosinophil Count 52073
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52073
+      expected_label: Absolute Eosinophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_absolute_monocyte_count_52074:
+    display_name: Lab Absolute Monocyte Count 52074
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52074
+      expected_label: Absolute Monocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_absolute_neutrophil_count_52075:
+    display_name: Lab Absolute Neutrophil Count 52075
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52075
+      expected_label: Absolute Neutrophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_immature_granulocytes_52135:
+    display_name: Lab Immature Granulocytes 52135
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52135
+      expected_label: Immature Granulocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_platelet_aggregation_52159:
+    display_name: Lab Platelet Aggregation 52159
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52159
+      expected_label: Platelet Aggregation
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_troponin_i_52642:
+    display_name: Lab Troponin I 52642
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52642
+      expected_label: Troponin I
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_absolute_lymphocyte_count_52769:
+    display_name: Lab Absolute Lymphocyte Count 52769
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52769
+      expected_label: Absolute Lymphocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood

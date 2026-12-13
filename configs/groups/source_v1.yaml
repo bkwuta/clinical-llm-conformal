@@ -1,0 +1,21 @@
+# A block with contributions from both canonical source tables is indivisible.
+schema_version: 1
+name: source_v1
+mode: exclusive
+unassigned: error
+groups:
+  chart_measurements:
+    - source: [measurement]
+      measurement_origin: [chartevents]
+  lab_measurements:
+    - source: [measurement]
+      measurement_origin: [labevents]
+  mixed_measurements:
+    - source: [measurement]
+      measurement_origin: [mixed]
+  treatment:
+    - source: [medication, medication_proxy, procedure]
+  recorded_fluid:
+    - source: [fluid]
+  background:
+    - source: [context, history]

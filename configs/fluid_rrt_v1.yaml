@@ -1,0 +1,29 @@
+schema_version: 1
+reference_commit: e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2
+completed_statuses: [finishedrunning, stopped, changed, paused]
+# Exact primary categories; never infer fluid volume from medication dose.
+input_categories:
+  '02-Fluids (Crystalloids)': crystalloid
+  '03-IV Fluid Bolus': crystalloid_bolus
+  '04-Fluids (Colloids)': colloid
+  '01-Drips': excluded_drip
+  '05-Med Bolus': excluded_medication
+  '06-Insulin (Non IV)': excluded_medication
+  '07-Blood Products': blood_product
+  '08-Antibiotics (IV)': excluded_medication
+  '09-Antibiotics (Non IV)': excluded_medication
+  '10-Prophylaxis (IV)': excluded_medication
+  '11-Prophylaxis (Non IV)': excluded_medication
+  '14-Oral/Gastric Intake': enteral
+  '15-Supplements': excluded_supplement
+  '16-Pre Admission': excluded_pre_admission
+  '17-TPN': parenteral
+input_allowed: [crystalloid, crystalloid_bolus, colloid, blood_product, enteral, parenteral]
+urine_ids: [226559,226560,226561,226584,226563,226564,226565,226567,226557,226558]
+irrigant_in: 227488
+irrigant_out: 227489
+rrt_procedures: {225441: IHD, 225802: CRRT, 225803: CVVHD, 225805: Peritoneal, 225809: CVVHDF, 225955: SCUF}
+rrt_chart_ids: [226499,224154,224191,225806,225807,224144,224153,226457,227290]
+rrt_chart_removal_ids: [226499,224191,226457]
+max_record_volume_ml: 10000
+windows_hours: [6,12,24]

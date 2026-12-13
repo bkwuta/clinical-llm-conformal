@@ -1,0 +1,19 @@
+# Example of cross-domain feature-level grouping. This is an illustrative
+# information taxonomy, NOT a validated perfusion score or clinical recommendation.
+schema_version: 1
+name: tissue_perfusion_v1
+mode: exclusive
+unassigned: remainder
+groups:
+  perfusion:
+    - feature_id: [mean_bp, capillary_refill_left, capillary_refill_right, lab_lactate_50813]
+    - source: [fluid]
+      component: [recorded_urine_ml]
+    - source: [medication]
+      component: [vasopressors]
+  patient_background:
+    - broad: [demographics_admission, anthropometrics]
+  respiratory_measurements:
+    - feature_id: [respiratory_rate, spo2, fio2]
+  renal_measurements:
+    - feature_id: [lab_creatinine_50912]

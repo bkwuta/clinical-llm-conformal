@@ -1,0 +1,634 @@
+schema_version: 1
+feature_groups:
+  heart_rate:
+    broad_group: vital_signs
+    fine_group: heart_rate
+  systolic_bp:
+    broad_group: vital_signs
+    fine_group: blood_pressure
+  diastolic_bp:
+    broad_group: vital_signs
+    fine_group: blood_pressure
+  mean_bp:
+    broad_group: vital_signs
+    fine_group: blood_pressure
+  temperature:
+    broad_group: vital_signs
+    fine_group: temperature
+  admission_weight:
+    broad_group: anthropometrics
+    fine_group: weight
+  height:
+    broad_group: anthropometrics
+    fine_group: height
+  daily_weight:
+    broad_group: anthropometrics
+    fine_group: weight
+  capillary_refill_left:
+    broad_group: vital_signs
+    fine_group: capillary_refill
+  capillary_refill_right:
+    broad_group: vital_signs
+    fine_group: capillary_refill
+  iabp_mean:
+    broad_group: circulatory_support
+    fine_group: iabp
+  temperature_site:
+    broad_group: vital_signs
+    fine_group: temperature
+  respiratory_rate:
+    broad_group: respiratory
+    fine_group: respiratory_rate
+  respiratory_rate_set:
+    broad_group: respiratory
+    fine_group: respiratory_rate
+  respiratory_rate_total:
+    broad_group: respiratory
+    fine_group: respiratory_rate
+  spo2:
+    broad_group: respiratory
+    fine_group: oxygenation
+  fio2:
+    broad_group: respiratory
+    fine_group: oxygen_delivery
+  arterial_o2_saturation:
+    broad_group: respiratory
+    fine_group: oxygenation
+  arterial_ph:
+    broad_group: laboratory
+    fine_group: ph
+  venous_ph:
+    broad_group: laboratory
+    fine_group: ph
+  glucose_serum_chart:
+    broad_group: laboratory
+    fine_group: glucose
+  glucose_fingerstick:
+    broad_group: laboratory
+    fine_group: glucose
+  glucose_whole_blood_chart:
+    broad_group: laboratory
+    fine_group: glucose
+  respiratory_rate_spontaneous:
+    broad_group: respiratory
+    fine_group: respiratory_rate
+  oxygen_flow:
+    broad_group: respiratory
+    fine_group: oxygen_delivery
+  oxygen_device:
+    broad_group: respiratory
+    fine_group: oxygen_delivery
+  oxygen_flow_additional:
+    broad_group: respiratory
+    fine_group: oxygen_delivery
+  bipap_oxygen_flow:
+    broad_group: respiratory
+    fine_group: oxygen_delivery
+  peep_set:
+    broad_group: respiratory
+    fine_group: ventilator_pressure
+  peep_total:
+    broad_group: respiratory
+    fine_group: ventilator_pressure
+  plateau_pressure:
+    broad_group: respiratory
+    fine_group: ventilator_pressure
+  tidal_volume_set:
+    broad_group: respiratory
+    fine_group: tidal_volume
+  tidal_volume_observed:
+    broad_group: respiratory
+    fine_group: tidal_volume
+  tidal_volume_spontaneous:
+    broad_group: respiratory
+    fine_group: tidal_volume
+  minute_ventilation:
+    broad_group: respiratory
+    fine_group: minute_ventilation
+  ventilator_flow:
+    broad_group: respiratory
+    fine_group: ventilator_flow
+  ventilator_type:
+    broad_group: respiratory
+    fine_group: ventilator_mode
+  ventilator_mode:
+    broad_group: respiratory
+    fine_group: ventilator_mode
+  ventilator_mode_hamilton:
+    broad_group: respiratory
+    fine_group: ventilator_mode
+  gcs_eye:
+    broad_group: neurological
+    fine_group: glasgow_coma_scale
+  gcs_verbal:
+    broad_group: neurological
+    fine_group: glasgow_coma_scale
+  gcs_motor:
+    broad_group: neurological
+    fine_group: glasgow_coma_scale
+  rass:
+    broad_group: neurological
+    fine_group: sedation
+  consciousness:
+    broad_group: neurological
+    fine_group: consciousness
+  delirium_assessment:
+    broad_group: neurological
+    fine_group: delirium
+  cam_icu_inattention:
+    broad_group: neurological
+    fine_group: delirium
+  cam_icu_disorganized_thinking:
+    broad_group: neurological
+    fine_group: delirium
+  cam_icu_altered_loc:
+    broad_group: neurological
+    fine_group: delirium
+  cam_icu_mental_status_change:
+    broad_group: neurological
+    fine_group: delirium
+  pupil_response_left:
+    broad_group: neurological
+    fine_group: pupils
+  pupil_response_right:
+    broad_group: neurological
+    fine_group: pupils
+  pupil_size_left:
+    broad_group: neurological
+    fine_group: pupils
+  pupil_size_right:
+    broad_group: neurological
+    fine_group: pupils
+  chart_220048:
+    broad_group: vital_signs
+    fine_group: heart_rhythm
+  chart_224650:
+    broad_group: vital_signs
+    fine_group: heart_rhythm
+  chart_224651:
+    broad_group: vital_signs
+    fine_group: heart_rhythm
+  chart_226479:
+    broad_group: vital_signs
+    fine_group: heart_rhythm
+  chart_226480:
+    broad_group: vital_signs
+    fine_group: heart_rhythm
+  lab_alveolar_arterial_gradient_50801:
+    broad_group: laboratory
+    fine_group: alveolar_arterial_gradient
+  lab_base_excess_50802:
+    broad_group: laboratory
+    fine_group: base_excess
+  lab_calculated_bicarbonate_whole_blood_50803:
+    broad_group: laboratory
+    fine_group: bicarbonate
+  lab_calculated_total_co2_50804:
+    broad_group: laboratory
+    fine_group: calculated_total_co2
+  lab_carboxyhemoglobin_50805:
+    broad_group: laboratory
+    fine_group: carboxyhemoglobin
+  lab_chloride_whole_blood_50806:
+    broad_group: laboratory
+    fine_group: chloride
+  lab_free_calcium_50808:
+    broad_group: laboratory
+    fine_group: calcium
+  lab_glucose_50809:
+    broad_group: laboratory
+    fine_group: glucose
+  lab_hematocrit_calculated_50810:
+    broad_group: laboratory
+    fine_group: hematocrit
+  lab_hemoglobin_50811:
+    broad_group: laboratory
+    fine_group: hemoglobin
+  lab_lactate_50813:
+    broad_group: laboratory
+    fine_group: lactate
+  lab_methemoglobin_50814:
+    broad_group: laboratory
+    fine_group: methemoglobin
+  lab_o2_flow_50815:
+    broad_group: laboratory
+    fine_group: o2_flow
+  lab_oxygen_50816:
+    broad_group: laboratory
+    fine_group: oxygen
+  lab_oxygen_saturation_50817:
+    broad_group: laboratory
+    fine_group: oxygen_saturation
+  lab_pco2_50818:
+    broad_group: laboratory
+    fine_group: pco2
+  lab_peep_50819:
+    broad_group: laboratory
+    fine_group: peep
+  lab_ph_50820:
+    broad_group: laboratory
+    fine_group: ph
+  lab_po2_50821:
+    broad_group: laboratory
+    fine_group: po2
+  lab_potassium_whole_blood_50822:
+    broad_group: laboratory
+    fine_group: potassium
+  lab_required_o2_50823:
+    broad_group: laboratory
+    fine_group: required_o2
+  lab_sodium_whole_blood_50824:
+    broad_group: laboratory
+    fine_group: sodium
+  lab_temperature_50825:
+    broad_group: laboratory
+    fine_group: temperature
+  lab_alanine_aminotransferase_alt_50861:
+    broad_group: laboratory
+    fine_group: alanine_aminotransferase_alt
+  lab_albumin_50862:
+    broad_group: laboratory
+    fine_group: albumin
+  lab_alkaline_phosphatase_50863:
+    broad_group: laboratory
+    fine_group: alkaline_phosphatase
+  lab_amylase_50867:
+    broad_group: laboratory
+    fine_group: amylase
+  lab_anion_gap_50868:
+    broad_group: laboratory
+    fine_group: anion_gap
+  lab_asparate_aminotransferase_ast_50878:
+    broad_group: laboratory
+    fine_group: asparate_aminotransferase_ast
+  lab_bicarbonate_50882:
+    broad_group: laboratory
+    fine_group: bicarbonate
+  lab_bilirubin_direct_50883:
+    broad_group: laboratory
+    fine_group: bilirubin_direct
+  lab_bilirubin_indirect_50884:
+    broad_group: laboratory
+    fine_group: bilirubin_indirect
+  lab_bilirubin_total_50885:
+    broad_group: laboratory
+    fine_group: bilirubin_total
+  lab_c_reactive_protein_50889:
+    broad_group: laboratory
+    fine_group: c_reactive_protein
+  lab_calcium_total_50893:
+    broad_group: laboratory
+    fine_group: calcium
+  lab_chloride_50902:
+    broad_group: laboratory
+    fine_group: chloride
+  lab_creatine_kinase_ck_50910:
+    broad_group: laboratory
+    fine_group: creatine_kinase_ck
+  lab_creatine_kinase_mb_isoenzyme_50911:
+    broad_group: laboratory
+    fine_group: creatine_kinase_mb_isoenzyme
+  lab_creatinine_50912:
+    broad_group: laboratory
+    fine_group: creatinine
+  lab_gamma_glutamyltransferase_50927:
+    broad_group: laboratory
+    fine_group: gamma_glutamyltransferase
+  lab_globulin_50930:
+    broad_group: laboratory
+    fine_group: globulin
+  lab_glucose_50931:
+    broad_group: laboratory
+    fine_group: glucose
+  lab_lactate_dehydrogenase_ld_50954:
+    broad_group: laboratory
+    fine_group: lactate_dehydrogenase_ld
+  lab_magnesium_50960:
+    broad_group: laboratory
+    fine_group: magnesium
+  lab_ntprobnp_50963:
+    broad_group: laboratory
+    fine_group: ntprobnp
+  lab_phosphate_50970:
+    broad_group: laboratory
+    fine_group: phosphate
+  lab_potassium_50971:
+    broad_group: laboratory
+    fine_group: potassium
+  lab_protein_total_50976:
+    broad_group: laboratory
+    fine_group: protein_total
+  lab_sodium_50983:
+    broad_group: laboratory
+    fine_group: sodium
+  lab_troponin_i_51002:
+    broad_group: laboratory
+    fine_group: troponin_i
+  lab_troponin_t_51003:
+    broad_group: laboratory
+    fine_group: troponin_t
+  lab_urea_nitrogen_51006:
+    broad_group: laboratory
+    fine_group: bun
+  lab_absolute_lymphocyte_count_51133:
+    broad_group: laboratory
+    fine_group: absolute_lymphocyte_count
+  lab_atypical_lymphocytes_51143:
+    broad_group: laboratory
+    fine_group: atypical_lymphocytes
+  lab_bands_51144:
+    broad_group: laboratory
+    fine_group: bands
+  lab_basophils_51146:
+    broad_group: laboratory
+    fine_group: basophils
+  lab_d_dimer_51196:
+    broad_group: laboratory
+    fine_group: d_dimer
+  lab_eosinophil_count_51199:
+    broad_group: laboratory
+    fine_group: eosinophil_count
+  lab_eosinophils_51200:
+    broad_group: laboratory
+    fine_group: eosinophils
+  lab_fibrinogen_functional_51214:
+    broad_group: laboratory
+    fine_group: fibrinogen_functional
+  lab_granulocyte_count_51218:
+    broad_group: laboratory
+    fine_group: granulocyte_count
+  lab_hematocrit_51221:
+    broad_group: laboratory
+    fine_group: hematocrit
+  lab_hemoglobin_51222:
+    broad_group: laboratory
+    fine_group: hemoglobin
+  lab_inr_pt_51237:
+    broad_group: laboratory
+    fine_group: inr_pt
+  lab_lymphocytes_51244:
+    broad_group: laboratory
+    fine_group: lymphocytes
+  lab_lymphocytes_percent_51245:
+    broad_group: laboratory
+    fine_group: lymphocytes_percent
+  lab_mch_51248:
+    broad_group: laboratory
+    fine_group: mch
+  lab_mchc_51249:
+    broad_group: laboratory
+    fine_group: mchc
+  lab_mcv_51250:
+    broad_group: laboratory
+    fine_group: mcv
+  lab_metamyelocytes_51251:
+    broad_group: laboratory
+    fine_group: metamyelocytes
+  lab_monocyte_count_51253:
+    broad_group: laboratory
+    fine_group: monocyte_count
+  lab_monocytes_51254:
+    broad_group: laboratory
+    fine_group: monocytes
+  lab_neutrophils_51256:
+    broad_group: laboratory
+    fine_group: neutrophils
+  lab_nucleated_red_cells_51257:
+    broad_group: laboratory
+    fine_group: nucleated_red_cells
+  lab_platelet_count_51265:
+    broad_group: laboratory
+    fine_group: platelet_count
+  lab_pt_51274:
+    broad_group: laboratory
+    fine_group: pt
+  lab_ptt_51275:
+    broad_group: laboratory
+    fine_group: ptt
+  lab_rdw_51277:
+    broad_group: laboratory
+    fine_group: rdw
+  lab_red_blood_cells_51279:
+    broad_group: laboratory
+    fine_group: red_blood_cells
+  lab_thrombin_51297:
+    broad_group: laboratory
+    fine_group: thrombin
+  lab_wbc_count_51300:
+    broad_group: laboratory
+    fine_group: white_blood_cells
+  lab_white_blood_cells_51301:
+    broad_group: laboratory
+    fine_group: white_blood_cells
+  lab_white_blood_cells_51755:
+    broad_group: laboratory
+    fine_group: white_blood_cells
+  lab_specimen_type_52033:
+    broad_group: laboratory
+    fine_group: specimen_type
+  lab_absolute_basophil_count_52069:
+    broad_group: laboratory
+    fine_group: absolute_basophil_count
+  lab_absolute_eosinophil_count_52073:
+    broad_group: laboratory
+    fine_group: absolute_eosinophil_count
+  lab_absolute_monocyte_count_52074:
+    broad_group: laboratory
+    fine_group: absolute_monocyte_count
+  lab_absolute_neutrophil_count_52075:
+    broad_group: laboratory
+    fine_group: absolute_neutrophil_count
+  lab_immature_granulocytes_52135:
+    broad_group: laboratory
+    fine_group: immature_granulocytes
+  lab_platelet_aggregation_52159:
+    broad_group: laboratory
+    fine_group: platelet_aggregation
+  lab_troponin_i_52642:
+    broad_group: laboratory
+    fine_group: troponin_i
+  lab_absolute_lymphocyte_count_52769:
+    broad_group: laboratory
+    fine_group: absolute_lymphocyte_count
+  lab_candidate_51464:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51466:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51478:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51484:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51486:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51487:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51491:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51492:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51498:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51506:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51508:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51514:
+    broad_group: laboratory
+    fine_group: urinalysis
+  lab_candidate_51463:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51476:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51493:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51516:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51519:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51512:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51482:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51501:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51479:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51474:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51497:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51469:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51518:
+    broad_group: laboratory
+    fine_group: urine_microscopy
+  lab_candidate_51100:
+    broad_group: laboratory
+    fine_group: urine_chemistry
+  lab_candidate_51082:
+    broad_group: laboratory
+    fine_group: urine_chemistry
+  lab_candidate_51093:
+    broad_group: laboratory
+    fine_group: urine_chemistry
+  lab_candidate_51097:
+    broad_group: laboratory
+    fine_group: urine_chemistry
+  lab_candidate_51078:
+    broad_group: laboratory
+    fine_group: urine_chemistry
+  lab_candidate_51099:
+    broad_group: laboratory
+    fine_group: urine_chemistry
+  lab_candidate_51267:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51246:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51268:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51137:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51233:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51252:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51260:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51296:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51287:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_52171:
+    broad_group: laboratory
+    fine_group: rbc_morphology
+  lab_candidate_51266:
+    broad_group: laboratory
+    fine_group: platelet_morphology
+  lab_candidate_52172:
+    broad_group: laboratory
+    fine_group: red_cell_distribution
+  lab_candidate_50920:
+    broad_group: laboratory
+    fine_group: renal_function
+  lab_candidate_53161:
+    broad_group: laboratory
+    fine_group: renal_function
+  lab_candidate_50852:
+    broad_group: laboratory
+    fine_group: glycemic_control
+  lab_candidate_51613:
+    broad_group: laboratory
+    fine_group: glycemic_control
+  lab_candidate_50993:
+    broad_group: laboratory
+    fine_group: thyroid_function
+  lab_candidate_51255:
+    broad_group: laboratory
+    fine_group: leukocyte_differential
+  lab_candidate_50934:
+    broad_group: laboratory
+    fine_group: lab_quality_metadata
+  lab_candidate_50947:
+    broad_group: laboratory
+    fine_group: lab_quality_metadata
+  lab_candidate_51678:
+    broad_group: laboratory
+    fine_group: lab_quality_metadata
+  lab_candidate_50812:
+    broad_group: laboratory
+    fine_group: blood_gas_context
+  lab_candidate_50828:
+    broad_group: laboratory
+    fine_group: blood_gas_context
+  lab_candidate_50827:
+    broad_group: laboratory
+    fine_group: blood_gas_context
+  lab_candidate_50826:
+    broad_group: laboratory
+    fine_group: blood_gas_context
+  chart_hemoglobin_220228:
+    broad_group: laboratory
+    fine_group: hemoglobin
+demographic_groups:
+  age:
+    broad_group: demographics
+    fine_group: age
+  sex:
+    broad_group: demographics
+    fine_group: sex
+unmapped_group:
+  broad_group: unclassified
+  fine_group: unclassified
+release: lab_integration_v1

@@ -1,0 +1,6399 @@
+schema_version: 1
+mimic_version: '3.1'
+mimic_code_commit: e3e0310d9ad49dfba7947f630a55e4c7fdfa68f2
+features:
+  heart_rate:
+    display_name: Heart Rate
+    value_type: numeric
+    canonical_unit: bpm
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220045
+      expected_label: Heart Rate
+      reference_concepts:
+      - measurement/urine_output_rate.sql
+      - measurement/vitalsign.sql
+      conversion: identity
+  systolic_bp:
+    display_name: Systolic Bp
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220179
+      expected_label: Non Invasive Blood Pressure systolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: noninvasive
+    - table: chartevents
+      itemid: 220050
+      expected_label: Arterial Blood Pressure systolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 225309
+      expected_label: ART BP Systolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 227243
+      expected_label: Manual Blood Pressure Systolic Right
+      reference_concepts: []
+      conversion: identity
+      method: manual
+    - table: chartevents
+      itemid: 224167
+      expected_label: Manual Blood Pressure Systolic Left
+      reference_concepts: []
+      conversion: identity
+      method: manual
+  diastolic_bp:
+    display_name: Diastolic Bp
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220180
+      expected_label: Non Invasive Blood Pressure diastolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: noninvasive
+    - table: chartevents
+      itemid: 220051
+      expected_label: Arterial Blood Pressure diastolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 225310
+      expected_label: ART BP Diastolic
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 224643
+      expected_label: Manual Blood Pressure Diastolic Left
+      reference_concepts: []
+      conversion: identity
+      method: manual
+    - table: chartevents
+      itemid: 227242
+      expected_label: Manual Blood Pressure Diastolic Right
+      reference_concepts: []
+      conversion: identity
+      method: manual
+  mean_bp:
+    display_name: Mean Bp
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220181
+      expected_label: Non Invasive Blood Pressure mean
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: noninvasive
+    - table: chartevents
+      itemid: 220052
+      expected_label: Arterial Blood Pressure mean
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+    - table: chartevents
+      itemid: 225312
+      expected_label: ART BP Mean
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+      method: arterial
+  temperature:
+    display_name: Temperature
+    value_type: numeric
+    canonical_unit: degC
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223761
+      expected_label: Temperature Fahrenheit
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: fahrenheit_to_celsius
+    - table: chartevents
+      itemid: 223762
+      expected_label: Temperature Celsius
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+  admission_weight:
+    display_name: Admission Weight
+    value_type: numeric
+    canonical_unit: kg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226531
+      expected_label: Admission Weight (lbs.)
+      reference_concepts: []
+      conversion: pounds_to_kg
+    - table: chartevents
+      itemid: 226512
+      expected_label: Admission Weight (Kg)
+      reference_concepts:
+      - demographics/weight_durations.sql
+      conversion: identity
+  height:
+    display_name: Height
+    value_type: numeric
+    canonical_unit: cm
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226707
+      expected_label: Height
+      reference_concepts:
+      - measurement/height.sql
+      conversion: inches_to_cm
+    - table: chartevents
+      itemid: 226730
+      expected_label: Height (cm)
+      reference_concepts:
+      - measurement/height.sql
+      conversion: identity
+  daily_weight:
+    display_name: Daily Weight
+    value_type: numeric
+    canonical_unit: kg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224639
+      expected_label: Daily Weight
+      reference_concepts:
+      - demographics/weight_durations.sql
+      conversion: identity
+  capillary_refill_left:
+    display_name: Capillary Refill Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224308
+      expected_label: Capillary Refill L
+      reference_concepts: []
+      conversion: unverified
+  capillary_refill_right:
+    display_name: Capillary Refill Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223951
+      expected_label: Capillary Refill R
+      reference_concepts: []
+      conversion: unverified
+  iabp_mean:
+    display_name: Iabp Mean
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224322
+      expected_label: IABP Mean
+      reference_concepts: []
+      conversion: identity
+  temperature_site:
+    display_name: Temperature Site
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224642
+      expected_label: Temperature Site
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  respiratory_rate:
+    display_name: Respiratory Rate
+    value_type: numeric
+    canonical_unit: insp/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220210
+      expected_label: Respiratory Rate
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: identity
+  respiratory_rate_set:
+    display_name: Respiratory Rate Set
+    value_type: numeric
+    canonical_unit: insp/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224688
+      expected_label: Respiratory Rate (Set)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  respiratory_rate_total:
+    display_name: Respiratory Rate Total
+    value_type: numeric
+    canonical_unit: insp/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224690
+      expected_label: Respiratory Rate (Total)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      - measurement/vitalsign.sql
+      conversion: identity
+  spo2:
+    display_name: Spo2
+    value_type: numeric
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220277
+      expected_label: O2 saturation pulseoxymetry
+      reference_concepts:
+      - measurement/bg.sql
+      - measurement/vitalsign.sql
+      conversion: identity
+  fio2:
+    display_name: Fio2
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223835
+      expected_label: Inspired O2 Fraction
+      reference_concepts:
+      - measurement/bg.sql
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  arterial_o2_saturation:
+    display_name: Arterial O2 Saturation
+    value_type: numeric
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220227
+      expected_label: Arterial O2 Saturation
+      reference_concepts: []
+      conversion: identity
+  arterial_ph:
+    display_name: Arterial Ph
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223830
+      expected_label: PH (Arterial)
+      reference_concepts: []
+      conversion: unverified
+  venous_ph:
+    display_name: Venous Ph
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220274
+      expected_label: PH (Venous)
+      reference_concepts: []
+      conversion: unverified
+  glucose_serum_chart:
+    display_name: Glucose Serum Chart
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220621
+      expected_label: Glucose (serum)
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  glucose_fingerstick:
+    display_name: Glucose Fingerstick
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 225664
+      expected_label: Glucose finger stick (range 70-100)
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  glucose_whole_blood_chart:
+    display_name: Glucose Whole Blood Chart
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226537
+      expected_label: Glucose (whole blood)
+      reference_concepts:
+      - measurement/vitalsign.sql
+      conversion: unverified
+  respiratory_rate_spontaneous:
+    display_name: Respiratory Rate Spontaneous
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224689
+      expected_label: Respiratory Rate (spontaneous)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+    - table: chartevents
+      itemid: 224422
+      expected_label: Spont RR
+      reference_concepts: []
+      conversion: unverified
+  oxygen_flow:
+    display_name: Oxygen Flow
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223834
+      expected_label: O2 Flow
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: identity
+  oxygen_device:
+    display_name: Oxygen Device
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226732
+      expected_label: O2 Delivery Device(s)
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: unverified
+  oxygen_flow_additional:
+    display_name: Oxygen Flow Additional
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227287
+      expected_label: O2 Flow (additional cannula)
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: identity
+  bipap_oxygen_flow:
+    display_name: Bipap Oxygen Flow
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227582
+      expected_label: BiPap O2 Flow
+      reference_concepts:
+      - measurement/oxygen_delivery.sql
+      conversion: identity
+  peep_set:
+    display_name: Peep Set
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220339
+      expected_label: PEEP set
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  peep_total:
+    display_name: Peep Total
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224700
+      expected_label: Total PEEP Level
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  plateau_pressure:
+    display_name: Plateau Pressure
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224696
+      expected_label: Plateau Pressure
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  tidal_volume_set:
+    display_name: Tidal Volume Set
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224684
+      expected_label: Tidal Volume (set)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  tidal_volume_observed:
+    display_name: Tidal Volume Observed
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224685
+      expected_label: Tidal Volume (observed)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  tidal_volume_spontaneous:
+    display_name: Tidal Volume Spontaneous
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224686
+      expected_label: Tidal Volume (spontaneous)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  minute_ventilation:
+    display_name: Minute Ventilation
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224687
+      expected_label: Minute Volume
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  ventilator_flow:
+    display_name: Ventilator Flow
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224691
+      expected_label: Flow Rate (L/min)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: identity
+  ventilator_type:
+    display_name: Ventilator Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223848
+      expected_label: Ventilator Type
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  ventilator_mode:
+    display_name: Ventilator Mode
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223849
+      expected_label: Ventilator Mode
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  ventilator_mode_hamilton:
+    display_name: Ventilator Mode Hamilton
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 229314
+      expected_label: Ventilator Mode (Hamilton)
+      reference_concepts:
+      - measurement/ventilator_setting.sql
+      conversion: unverified
+  gcs_eye:
+    display_name: Gcs Eye
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220739
+      expected_label: GCS - Eye Opening
+      reference_concepts:
+      - measurement/gcs.sql
+      conversion: unverified
+  gcs_verbal:
+    display_name: Gcs Verbal
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223900
+      expected_label: GCS - Verbal Response
+      reference_concepts:
+      - measurement/gcs.sql
+      conversion: unverified
+  gcs_motor:
+    display_name: Gcs Motor
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 223901
+      expected_label: GCS - Motor Response
+      reference_concepts:
+      - measurement/gcs.sql
+      conversion: unverified
+  rass:
+    display_name: Rass
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228096
+      expected_label: Richmond-RAS Scale
+      reference_concepts: []
+      conversion: unverified
+  consciousness:
+    display_name: Consciousness
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226104
+      expected_label: Level of Consciousness
+      reference_concepts: []
+      conversion: unverified
+  delirium_assessment:
+    display_name: Delirium Assessment
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228332
+      expected_label: Delirium assessment
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_inattention:
+    display_name: Cam Icu Inattention
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228301
+      expected_label: CAM-ICU Inattention
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 228336
+      expected_label: CAM-ICU Inattention
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 229325
+      expected_label: CAM-ICU Inattention
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_disorganized_thinking:
+    display_name: Cam Icu Disorganized Thinking
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228303
+      expected_label: CAM-ICU Disorganized thinking
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 228335
+      expected_label: CAM-ICU Disorganized thinking
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 229324
+      expected_label: CAM-ICU Disorganized thinking
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_altered_loc:
+    display_name: Cam Icu Altered Loc
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228334
+      expected_label: CAM-ICU Altered LOC
+      reference_concepts: []
+      conversion: unverified
+  cam_icu_mental_status_change:
+    display_name: Cam Icu Mental Status Change
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 228300
+      expected_label: CAM-ICU MS change
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 228337
+      expected_label: CAM-ICU MS Change
+      reference_concepts: []
+      conversion: unverified
+    - table: chartevents
+      itemid: 229326
+      expected_label: CAM-ICU MS Change
+      reference_concepts: []
+      conversion: unverified
+  pupil_response_left:
+    display_name: Pupil Response Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227288
+      expected_label: Pupil Response Left
+      reference_concepts: []
+      conversion: unverified
+  pupil_response_right:
+    display_name: Pupil Response Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 227121
+      expected_label: Pupil Response Right
+      reference_concepts: []
+      conversion: unverified
+  pupil_size_left:
+    display_name: Pupil Size Left
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 230103
+      expected_label: Pupil Size - Left.
+      reference_concepts: []
+      conversion: unverified
+  pupil_size_right:
+    display_name: Pupil Size Right
+    value_type: numeric
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 230105
+      expected_label: Pupil Size - Right.
+      reference_concepts: []
+      conversion: unverified
+  chart_220048:
+    display_name: Chart 220048
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 220048
+      expected_label: Heart Rhythm
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_224650:
+    display_name: Chart 224650
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224650
+      expected_label: Ectopy Type 1
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_224651:
+    display_name: Chart 224651
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 224651
+      expected_label: Ectopy Frequency 1
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_226479:
+    display_name: Chart 226479
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226479
+      expected_label: Ectopy Type 2
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  chart_226480:
+    display_name: Chart 226480
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: chartevents
+      itemid: 226480
+      expected_label: Ectopy Frequency 2
+      reference_concepts:
+      - measurement/rhythm.sql
+      conversion: unverified
+  lab_alveolar_arterial_gradient_50801:
+    display_name: Lab Alveolar Arterial Gradient 50801
+    value_type: mixed
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50801
+      expected_label: Alveolar-arterial Gradient
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_base_excess_50802:
+    display_name: Lab Base Excess 50802
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50802
+      expected_label: Base Excess
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_calculated_bicarbonate_whole_blood_50803:
+    display_name: Lab Calculated Bicarbonate Whole Blood 50803
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50803
+      expected_label: Calculated Bicarbonate, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_calculated_total_co2_50804:
+    display_name: Lab Calculated Total Co2 50804
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50804
+      expected_label: Calculated Total CO2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_carboxyhemoglobin_50805:
+    display_name: Lab Carboxyhemoglobin 50805
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50805
+      expected_label: Carboxyhemoglobin
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_chloride_whole_blood_50806:
+    display_name: Lab Chloride Whole Blood 50806
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50806
+      expected_label: Chloride, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_free_calcium_50808:
+    display_name: Lab Free Calcium 50808
+    value_type: mixed
+    canonical_unit: mmol/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50808
+      expected_label: Free Calcium
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_glucose_50809:
+    display_name: Lab Glucose 50809
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50809
+      expected_label: Glucose
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_hematocrit_calculated_50810:
+    display_name: Lab Hematocrit Calculated 50810
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50810
+      expected_label: Hematocrit, Calculated
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_hemoglobin_50811:
+    display_name: Lab Hemoglobin 50811
+    value_type: mixed
+    canonical_unit: g/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50811
+      expected_label: Hemoglobin
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_lactate_50813:
+    display_name: Lab Lactate 50813
+    value_type: mixed
+    canonical_unit: mmol/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50813
+      expected_label: Lactate
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_methemoglobin_50814:
+    display_name: Lab Methemoglobin 50814
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50814
+      expected_label: Methemoglobin
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_o2_flow_50815:
+    display_name: Lab O2 Flow 50815
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50815
+      expected_label: O2 Flow
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_oxygen_50816:
+    display_name: Lab Oxygen 50816
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50816
+      expected_label: Oxygen
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_oxygen_saturation_50817:
+    display_name: Lab Oxygen Saturation 50817
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50817
+      expected_label: Oxygen Saturation
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_pco2_50818:
+    display_name: Lab Pco2 50818
+    value_type: mixed
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50818
+      expected_label: pCO2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_peep_50819:
+    display_name: Lab Peep 50819
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50819
+      expected_label: PEEP
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_ph_50820:
+    display_name: Lab Ph 50820
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50820
+      expected_label: pH
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: ph_dimensionless
+  lab_po2_50821:
+    display_name: Lab Po2 50821
+    value_type: mixed
+    canonical_unit: mmHg
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50821
+      expected_label: pO2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_potassium_whole_blood_50822:
+    display_name: Lab Potassium Whole Blood 50822
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50822
+      expected_label: Potassium, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_required_o2_50823:
+    display_name: Lab Required O2 50823
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50823
+      expected_label: Required O2
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_sodium_whole_blood_50824:
+    display_name: Lab Sodium Whole Blood 50824
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50824
+      expected_label: Sodium, Whole Blood
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+      lab_release_unit_rule: recorded_identity
+  lab_temperature_50825:
+    display_name: Lab Temperature 50825
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50825
+      expected_label: Temperature
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_alanine_aminotransferase_alt_50861:
+    display_name: Lab Alanine Aminotransferase Alt 50861
+    value_type: mixed
+    canonical_unit: IU/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50861
+      expected_label: Alanine Aminotransferase (ALT)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_albumin_50862:
+    display_name: Lab Albumin 50862
+    value_type: mixed
+    canonical_unit: g/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50862
+      expected_label: Albumin
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_alkaline_phosphatase_50863:
+    display_name: Lab Alkaline Phosphatase 50863
+    value_type: mixed
+    canonical_unit: IU/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50863
+      expected_label: Alkaline Phosphatase
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_amylase_50867:
+    display_name: Lab Amylase 50867
+    value_type: mixed
+    canonical_unit: IU/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50867
+      expected_label: Amylase
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_anion_gap_50868:
+    display_name: Lab Anion Gap 50868
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50868
+      expected_label: Anion Gap
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 227073
+      expected_label: Anion gap
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_asparate_aminotransferase_ast_50878:
+    display_name: Lab Asparate Aminotransferase Ast 50878
+    value_type: mixed
+    canonical_unit: IU/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50878
+      expected_label: Asparate Aminotransferase (AST)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_bicarbonate_50882:
+    display_name: Lab Bicarbonate 50882
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50882
+      expected_label: Bicarbonate
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 227443
+      expected_label: HCO3 (serum)
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_bilirubin_direct_50883:
+    display_name: Lab Bilirubin Direct 50883
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50883
+      expected_label: Bilirubin, Direct
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_bilirubin_indirect_50884:
+    display_name: Lab Bilirubin Indirect 50884
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50884
+      expected_label: Bilirubin, Indirect
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_bilirubin_total_50885:
+    display_name: Lab Bilirubin Total 50885
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50885
+      expected_label: Bilirubin, Total
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_c_reactive_protein_50889:
+    display_name: Lab C Reactive Protein 50889
+    value_type: mixed
+    canonical_unit: mg/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50889
+      expected_label: C-Reactive Protein
+      reference_concepts:
+      - measurement/inflammation.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_calcium_total_50893:
+    display_name: Lab Calcium Total 50893
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50893
+      expected_label: Calcium, Total
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_chloride_50902:
+    display_name: Lab Chloride 50902
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50902
+      expected_label: Chloride
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 220602
+      expected_label: Chloride (serum)
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_creatine_kinase_ck_50910:
+    display_name: Lab Creatine Kinase Ck 50910
+    value_type: mixed
+    canonical_unit: IU/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50910
+      expected_label: Creatine Kinase (CK)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_creatine_kinase_mb_isoenzyme_50911:
+    display_name: Lab Creatine Kinase Mb Isoenzyme 50911
+    value_type: mixed
+    canonical_unit: ng/mL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50911
+      expected_label: Creatine Kinase, MB Isoenzyme
+      reference_concepts:
+      - measurement/cardiac_marker.sql
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_creatinine_50912:
+    display_name: Lab Creatinine 50912
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50912
+      expected_label: Creatinine
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 220615
+      expected_label: Creatinine (serum)
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_gamma_glutamyltransferase_50927:
+    display_name: Lab Gamma Glutamyltransferase 50927
+    value_type: mixed
+    canonical_unit: IU/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50927
+      expected_label: Gamma Glutamyltransferase
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_globulin_50930:
+    display_name: Lab Globulin 50930
+    value_type: mixed
+    canonical_unit: g/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50930
+      expected_label: Globulin
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_glucose_50931:
+    display_name: Lab Glucose 50931
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50931
+      expected_label: Glucose
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_lactate_dehydrogenase_ld_50954:
+    display_name: Lab Lactate Dehydrogenase Ld 50954
+    value_type: mixed
+    canonical_unit: IU/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50954
+      expected_label: Lactate Dehydrogenase (LD)
+      reference_concepts:
+      - measurement/enzyme.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_magnesium_50960:
+    display_name: Lab Magnesium 50960
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50960
+      expected_label: Magnesium
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 220635
+      expected_label: Magnesium
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_ntprobnp_50963:
+    display_name: Lab Ntprobnp 50963
+    value_type: mixed
+    canonical_unit: pg/mL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50963
+      expected_label: NTproBNP
+      reference_concepts:
+      - measurement/cardiac_marker.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_phosphate_50970:
+    display_name: Lab Phosphate 50970
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50970
+      expected_label: Phosphate
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 225677
+      expected_label: Phosphorous
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_potassium_50971:
+    display_name: Lab Potassium 50971
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50971
+      expected_label: Potassium
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 227442
+      expected_label: Potassium (serum)
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_protein_total_50976:
+    display_name: Lab Protein Total 50976
+    value_type: mixed
+    canonical_unit: g/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50976
+      expected_label: Protein, Total
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_sodium_50983:
+    display_name: Lab Sodium 50983
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 50983
+      expected_label: Sodium
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 220645
+      expected_label: Sodium (serum)
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_troponin_i_51002:
+    display_name: Lab Troponin I 51002
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51002
+      expected_label: Troponin I
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_troponin_t_51003:
+    display_name: Lab Troponin T 51003
+    value_type: mixed
+    canonical_unit: ng/mL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51003
+      expected_label: Troponin T
+      reference_concepts:
+      - measurement/cardiac_marker.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_urea_nitrogen_51006:
+    display_name: Lab Urea Nitrogen 51006
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51006
+      expected_label: Urea Nitrogen
+      reference_concepts:
+      - measurement/chemistry.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 225624
+      expected_label: BUN
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_absolute_lymphocyte_count_51133:
+    display_name: Lab Absolute Lymphocyte Count 51133
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51133
+      expected_label: Absolute Lymphocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_atypical_lymphocytes_51143:
+    display_name: Lab Atypical Lymphocytes 51143
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51143
+      expected_label: Atypical Lymphocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_bands_51144:
+    display_name: Lab Bands 51144
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51144
+      expected_label: Bands
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_basophils_51146:
+    display_name: Lab Basophils 51146
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51146
+      expected_label: Basophils
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_d_dimer_51196:
+    display_name: Lab D Dimer 51196
+    value_type: mixed
+    canonical_unit: ng/mL FEU
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51196
+      expected_label: D-Dimer
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_eosinophil_count_51199:
+    display_name: Lab Eosinophil Count 51199
+    value_type: mixed
+    canonical_unit: '#/uL'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51199
+      expected_label: Eosinophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_eosinophils_51200:
+    display_name: Lab Eosinophils 51200
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51200
+      expected_label: Eosinophils
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_fibrinogen_functional_51214:
+    display_name: Lab Fibrinogen Functional 51214
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51214
+      expected_label: Fibrinogen, Functional
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_granulocyte_count_51218:
+    display_name: Lab Granulocyte Count 51218
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51218
+      expected_label: Granulocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_hematocrit_51221:
+    display_name: Lab Hematocrit 51221
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51221
+      expected_label: Hematocrit
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_hemoglobin_51222:
+    display_name: Lab Hemoglobin 51222
+    value_type: mixed
+    canonical_unit: g/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51222
+      expected_label: Hemoglobin
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      method: hematology_panel
+      lab_release_unit_rule: recorded_identity
+  lab_inr_pt_51237:
+    display_name: Lab Inr Pt 51237
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51237
+      expected_label: INR(PT)
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: inr_dimensionless
+    - table: chartevents
+      itemid: 227467
+      expected_label: INR
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: inr_dimensionless
+  lab_lymphocytes_51244:
+    display_name: Lab Lymphocytes 51244
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51244
+      expected_label: Lymphocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_lymphocytes_percent_51245:
+    display_name: Lab Lymphocytes Percent 51245
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51245
+      expected_label: Lymphocytes, Percent
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_mch_51248:
+    display_name: Lab Mch 51248
+    value_type: mixed
+    canonical_unit: pg
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51248
+      expected_label: MCH
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_mchc_51249:
+    display_name: Lab Mchc 51249
+    value_type: mixed
+    canonical_unit: g/dL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51249
+      expected_label: MCHC
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_mcv_51250:
+    display_name: Lab Mcv 51250
+    value_type: mixed
+    canonical_unit: fL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51250
+      expected_label: MCV
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_metamyelocytes_51251:
+    display_name: Lab Metamyelocytes 51251
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51251
+      expected_label: Metamyelocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_monocyte_count_51253:
+    display_name: Lab Monocyte Count 51253
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51253
+      expected_label: Monocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_monocytes_51254:
+    display_name: Lab Monocytes 51254
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51254
+      expected_label: Monocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_neutrophils_51256:
+    display_name: Lab Neutrophils 51256
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51256
+      expected_label: Neutrophils
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_nucleated_red_cells_51257:
+    display_name: Lab Nucleated Red Cells 51257
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51257
+      expected_label: Nucleated Red Cells
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_platelet_count_51265:
+    display_name: Lab Platelet Count 51265
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51265
+      expected_label: Platelet Count
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 227457
+      expected_label: Platelet Count
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_pt_51274:
+    display_name: Lab Pt 51274
+    value_type: mixed
+    canonical_unit: s
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51274
+      expected_label: PT
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 227465
+      expected_label: Prothrombin time
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_ptt_51275:
+    display_name: Lab Ptt 51275
+    value_type: mixed
+    canonical_unit: s
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51275
+      expected_label: PTT
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 227466
+      expected_label: PTT
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_rdw_51277:
+    display_name: Lab Rdw 51277
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51277
+      expected_label: RDW
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_red_blood_cells_51279:
+    display_name: Lab Red Blood Cells 51279
+    value_type: mixed
+    canonical_unit: m/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51279
+      expected_label: Red Blood Cells
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_thrombin_51297:
+    display_name: Lab Thrombin 51297
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51297
+      expected_label: Thrombin
+      reference_concepts:
+      - measurement/coagulation.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_wbc_count_51300:
+    display_name: Lab Wbc Count 51300
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51300
+      expected_label: WBC Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_white_blood_cells_51301:
+    display_name: Lab White Blood Cells 51301
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51301
+      expected_label: White Blood Cells
+      reference_concepts:
+      - measurement/blood_differential.sql
+      - measurement/complete_blood_count.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+    - table: chartevents
+      itemid: 220546
+      expected_label: WBC
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  lab_white_blood_cells_51755:
+    display_name: Lab White Blood Cells 51755
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 51755
+      expected_label: White Blood Cells
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_specimen_type_52033:
+    display_name: Lab Specimen Type 52033
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52033
+      expected_label: Specimen Type
+      reference_concepts:
+      - measurement/bg.sql
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_absolute_basophil_count_52069:
+    display_name: Lab Absolute Basophil Count 52069
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52069
+      expected_label: Absolute Basophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_absolute_eosinophil_count_52073:
+    display_name: Lab Absolute Eosinophil Count 52073
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52073
+      expected_label: Absolute Eosinophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_absolute_monocyte_count_52074:
+    display_name: Lab Absolute Monocyte Count 52074
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52074
+      expected_label: Absolute Monocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_absolute_neutrophil_count_52075:
+    display_name: Lab Absolute Neutrophil Count 52075
+    value_type: mixed
+    canonical_unit: K/uL
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52075
+      expected_label: Absolute Neutrophil Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_immature_granulocytes_52135:
+    display_name: Lab Immature Granulocytes 52135
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52135
+      expected_label: Immature Granulocytes
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_platelet_aggregation_52159:
+    display_name: Lab Platelet Aggregation 52159
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52159
+      expected_label: Platelet Aggregation
+      reference_concepts:
+      - measurement/complete_blood_count.sql
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_troponin_i_52642:
+    display_name: Lab Troponin I 52642
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52642
+      expected_label: Troponin I
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_absolute_lymphocyte_count_52769:
+    display_name: Lab Absolute Lymphocyte Count 52769
+    value_type: mixed
+    canonical_unit: '#/uL'
+    mapping_status: candidate
+    sources:
+    - table: labevents
+      itemid: 52769
+      expected_label: Absolute Lymphocyte Count
+      reference_concepts:
+      - measurement/blood_differential.sql
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51464:
+    display_name: Bilirubin (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51464
+      expected_label: Bilirubin
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51466:
+    display_name: Blood (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51466
+      expected_label: Blood
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51478:
+    display_name: Glucose (Urine)
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51478
+      expected_label: Glucose
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51484:
+    display_name: Ketone (Urine)
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51484
+      expected_label: Ketone
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51486:
+    display_name: Leukocytes (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51486
+      expected_label: Leukocytes
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51487:
+    display_name: Nitrite (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51487
+      expected_label: Nitrite
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51491:
+    display_name: pH (Urine)
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51491
+      expected_label: pH
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: ph_dimensionless
+  lab_candidate_51492:
+    display_name: Protein (Urine)
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51492
+      expected_label: Protein
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51498:
+    display_name: Specific Gravity (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51498
+      expected_label: Specific Gravity
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51506:
+    display_name: Urine Appearance (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51506
+      expected_label: Urine Appearance
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51508:
+    display_name: Urine Color (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51508
+      expected_label: Urine Color
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51514:
+    display_name: Urobilinogen (Urine)
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51514
+      expected_label: Urobilinogen
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51463:
+    display_name: Bacteria (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51463
+      expected_label: Bacteria
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51476:
+    display_name: Epithelial Cells (Urine)
+    value_type: mixed
+    canonical_unit: '#/hpf'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51476
+      expected_label: Epithelial Cells
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51493:
+    display_name: RBC (Urine)
+    value_type: mixed
+    canonical_unit: '#/hpf'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51493
+      expected_label: RBC
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51516:
+    display_name: WBC (Urine)
+    value_type: mixed
+    canonical_unit: '#/hpf'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51516
+      expected_label: WBC
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51519:
+    display_name: Yeast (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51519
+      expected_label: Yeast
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51512:
+    display_name: Urine Mucous (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51512
+      expected_label: Urine Mucous
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51482:
+    display_name: Hyaline Casts (Urine)
+    value_type: mixed
+    canonical_unit: '#/lpf'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51482
+      expected_label: Hyaline Casts
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51501:
+    display_name: Transitional Epithelial Cells (Urine)
+    value_type: mixed
+    canonical_unit: '#/hpf'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51501
+      expected_label: Transitional Epithelial Cells
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51479:
+    display_name: Granular Casts (Urine)
+    value_type: mixed
+    canonical_unit: '#/lpf'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51479
+      expected_label: Granular Casts
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51474:
+    display_name: Eosinophils (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51474
+      expected_label: Eosinophils
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51497:
+    display_name: Renal Epithelial Cells (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51497
+      expected_label: Renal Epithelial Cells
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51469:
+    display_name: Calcium Oxalate Crystals (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51469
+      expected_label: Calcium Oxalate Crystals
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51518:
+    display_name: WBC Clumps (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51518
+      expected_label: WBC Clumps
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51100:
+    display_name: Sodium, Urine (Urine)
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51100
+      expected_label: Sodium, Urine
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51082:
+    display_name: Creatinine, Urine (Urine)
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51082
+      expected_label: Creatinine, Urine
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51093:
+    display_name: Osmolality, Urine (Urine)
+    value_type: mixed
+    canonical_unit: mOsm/kg
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51093
+      expected_label: Osmolality, Urine
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51097:
+    display_name: Potassium, Urine (Urine)
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51097
+      expected_label: Potassium, Urine
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51078:
+    display_name: Chloride, Urine (Urine)
+    value_type: mixed
+    canonical_unit: mEq/L
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51078
+      expected_label: Chloride, Urine
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Urine
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51099:
+    display_name: Protein/Creatinine Ratio (Urine)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51099
+      expected_label: Protein/Creatinine Ratio
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Urine
+  lab_candidate_51267:
+    display_name: Poikilocytosis (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51267
+      expected_label: Poikilocytosis
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51246:
+    display_name: Macrocytes (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51246
+      expected_label: Macrocytes
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51268:
+    display_name: Polychromasia (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51268
+      expected_label: Polychromasia
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51137:
+    display_name: Anisocytosis (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51137
+      expected_label: Anisocytosis
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51233:
+    display_name: Hypochromia (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51233
+      expected_label: Hypochromia
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51252:
+    display_name: Microcytes (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51252
+      expected_label: Microcytes
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51260:
+    display_name: Ovalocytes (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51260
+      expected_label: Ovalocytes
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51296:
+    display_name: Teardrop Cells (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51296
+      expected_label: Teardrop Cells
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51287:
+    display_name: Schistocytes (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51287
+      expected_label: Schistocytes
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_52171:
+    display_name: RBC Morphology (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 52171
+      expected_label: RBC Morphology
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51266:
+    display_name: Platelet Smear (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51266
+      expected_label: Platelet Smear
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_52172:
+    display_name: RDW-SD (Blood)
+    value_type: mixed
+    canonical_unit: fL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 52172
+      expected_label: RDW-SD
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_50920:
+    display_name: Estimated GFR (MDRD equation) (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 50920
+      expected_label: Estimated GFR (MDRD equation)
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_53161:
+    display_name: Estimated GFR (CKD- EPI Refit) (Blood)
+    value_type: mixed
+    canonical_unit: mL/min/1.73m2
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 53161
+      expected_label: Estimated GFR (CKD- EPI Refit)
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_50852:
+    display_name: '% Hemoglobin A1c (Blood)'
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 50852
+      expected_label: '% Hemoglobin A1c'
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51613:
+    display_name: eAG (Blood)
+    value_type: mixed
+    canonical_unit: mg/dL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51613
+      expected_label: eAG
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_50993:
+    display_name: Thyroid Stimulating Hormone (Blood)
+    value_type: mixed
+    canonical_unit: uIU/mL
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 50993
+      expected_label: Thyroid Stimulating Hormone
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_51255:
+    display_name: Myelocytes (Blood)
+    value_type: mixed
+    canonical_unit: '%'
+    mapping_status: candidate
+    semantic_class: laboratory_measurement_candidate
+    sources:
+    - table: labevents
+      itemid: 51255
+      expected_label: Myelocytes
+      reference_concepts: []
+      conversion: identity
+      specimen_fluid: Blood
+      lab_release_unit_rule: recorded_identity
+  lab_candidate_50934:
+    display_name: H (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: excluded_predictor
+    semantic_class: lab_quality_metadata
+    sources:
+    - table: labevents
+      itemid: 50934
+      expected_label: H
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_50947:
+    display_name: I (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: excluded_predictor
+    semantic_class: lab_quality_metadata
+    sources:
+    - table: labevents
+      itemid: 50947
+      expected_label: I
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_51678:
+    display_name: L (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: excluded_predictor
+    semantic_class: lab_quality_metadata
+    sources:
+    - table: labevents
+      itemid: 51678
+      expected_label: L
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+  lab_candidate_50812:
+    display_name: Intubated (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: excluded_predictor
+    semantic_class: blood_gas_context
+    sources:
+    - table: labevents
+      itemid: 50812
+      expected_label: Intubated
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_candidate_50828:
+    display_name: Ventilator (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: excluded_predictor
+    semantic_class: blood_gas_context
+    sources:
+    - table: labevents
+      itemid: 50828
+      expected_label: Ventilator
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_candidate_50827:
+    display_name: Ventilation Rate (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: excluded_predictor
+    semantic_class: blood_gas_context
+    sources:
+    - table: labevents
+      itemid: 50827
+      expected_label: Ventilation Rate
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  lab_candidate_50826:
+    display_name: Tidal Volume (Blood)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: excluded_predictor
+    semantic_class: blood_gas_context
+    sources:
+    - table: labevents
+      itemid: 50826
+      expected_label: Tidal Volume
+      reference_concepts: []
+      conversion: unverified
+      specimen_fluid: Blood
+      method: blood_gas_panel_specimen_type_unresolved
+      specimen_type_status: unresolved_blood_gas
+  chart_hemoglobin_220228:
+    display_name: Charted hemoglobin (method unresolved)
+    value_type: mixed
+    canonical_unit: g/dL
+    mapping_status: candidate
+    semantic_class: charted_lab_candidate
+    sources:
+    - table: chartevents
+      itemid: 220228
+      expected_label: Hemoglobin
+      reference_concepts: []
+      conversion: identity
+      method: charted_method_unresolved
+      lab_release_unit_rule: recorded_identity
+  chart_223989:
+    display_name: LLL Lung Sounds
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223989
+      expected_label: LLL Lung Sounds
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223987:
+    display_name: RLL Lung Sounds
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223987
+      expected_label: RLL Lung Sounds
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223988:
+    display_name: LUL Lung Sounds
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223988
+      expected_label: LUL Lung Sounds
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223986:
+    display_name: RUL Lung Sounds
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223986
+      expected_label: RUL Lung Sounds
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223991:
+    display_name: Cough Effort
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223991
+      expected_label: Cough Effort
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223992:
+    display_name: Cough Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223992
+      expected_label: Cough Type
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229322:
+    display_name: Breathing pattern/effort
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229322
+      expected_label: Breathing pattern/effort
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223985:
+    display_name: Respiratory Pattern
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223985
+      expected_label: Respiratory Pattern
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223990:
+    display_name: Respiratory Effort
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223990
+      expected_label: Respiratory Effort
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229323:
+    display_name: Current Dyspnea Assessment
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229323
+      expected_label: Current Dyspnea Assessment
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224373:
+    display_name: Sputum Amount
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224373
+      expected_label: Sputum Amount
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224372:
+    display_name: Sputum Source
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224372
+      expected_label: Sputum Source
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224370:
+    display_name: Sputum Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224370
+      expected_label: Sputum Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224369:
+    display_name: Sputum Consistency
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224369
+      expected_label: Sputum Consistency
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223838:
+    display_name: ETT Location
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 223838
+      expected_label: ETT Location
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223837:
+    display_name: ETT Size (ID)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 223837
+      expected_label: ETT Size (ID)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224832:
+    display_name: ETT Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224832
+      expected_label: ETT Type
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224415:
+    display_name: ETT Mark (cm)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224415
+      expected_label: ETT Mark (cm)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224391:
+    display_name: ETT Mark (location)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224391
+      expected_label: ETT Mark (location)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223836:
+    display_name: Airway Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 223836
+      expected_label: Airway Type
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224829:
+    display_name: Trach Tube Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224829
+      expected_label: Trach Tube Type
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224831:
+    display_name: Trach Tube Size (I.D.)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224831
+      expected_label: Trach Tube Size (I.D.)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227567:
+    display_name: Airway Location
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227567
+      expected_label: Airway Location
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225949:
+    display_name: NIV Mask
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 225949
+      expected_label: NIV Mask
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227577:
+    display_name: BiPap Mode
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227577
+      expected_label: BiPap Mode
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227578:
+    display_name: BiPap Mask
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227578
+      expected_label: BiPap Mask
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227583:
+    display_name: Autoset/CPAP
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227583
+      expected_label: Autoset/CPAP
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227808:
+    display_name: Heliox
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227808
+      expected_label: Heliox
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_226814:
+    display_name: Known difficult intubation
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 226814
+      expected_label: Known difficult intubation
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_226815:
+    display_name: Airway problems
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 226815
+      expected_label: Airway problems
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224692:
+    display_name: Flow Pattern
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224692
+      expected_label: Flow Pattern
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224735:
+    display_name: Flow Rate (variable/fixed)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224735
+      expected_label: Flow Rate (variable/fixed)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224865:
+    display_name: Flow Sensitivity
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224865
+      expected_label: Flow Sensitivity
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_226871:
+    display_name: Expiratory Ratio
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 226871
+      expected_label: Expiratory Ratio
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_226873:
+    display_name: Inspiratory Ratio
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 226873
+      expected_label: Inspiratory Ratio
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223907:
+    display_name: Pupil Size Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223907
+      expected_label: Pupil Size Right
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224733:
+    display_name: Pupil Size Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224733
+      expected_label: Pupil Size Left
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_230100:
+    display_name: NPi - Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 230100
+      expected_label: NPi - Right
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_230101:
+    display_name: NPi - Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 230101
+      expected_label: NPi - Left
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_230102:
+    display_name: NPi - Diff
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 230102
+      expected_label: NPi - Diff
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228397:
+    display_name: Commands Response
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228397
+      expected_label: Commands Response
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228398:
+    display_name: Commands
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228398
+      expected_label: Commands
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229381:
+    display_name: Orientation
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229381
+      expected_label: Orientation
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228394:
+    display_name: Orientation to Person
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228394
+      expected_label: Orientation to Person
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228395:
+    display_name: Orientation to Place
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228395
+      expected_label: Orientation to Place
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228396:
+    display_name: Orientation to Time
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228396
+      expected_label: Orientation to Time
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223898:
+    display_name: Orientation
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223898
+      expected_label: Orientation
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223916:
+    display_name: Response to Stimuli (Type)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223916
+      expected_label: Response to Stimuli (Type)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224756:
+    display_name: Response
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224756
+      expected_label: Response
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223910:
+    display_name: Follows Commands
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223910
+      expected_label: Follows Commands
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_226105:
+    display_name: Behavior
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 226105
+      expected_label: Behavior
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228409:
+    display_name: Strength L Arm
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228409
+      expected_label: Strength L Arm
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228412:
+    display_name: Strength R Arm
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228412
+      expected_label: Strength R Arm
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228410:
+    display_name: Strength L Leg
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228410
+      expected_label: Strength L Leg
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228411:
+    display_name: Strength R Leg
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228411
+      expected_label: Strength R Leg
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223911:
+    display_name: Spontaneous Movement
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223911
+      expected_label: Spontaneous Movement
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228407:
+    display_name: Motor R Leg
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228407
+      expected_label: Motor R Leg
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228404:
+    display_name: Motor L Arm
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228404
+      expected_label: Motor L Arm
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228405:
+    display_name: Motor L Leg
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228405
+      expected_label: Motor L Leg
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228406:
+    display_name: Motor R Arm
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228406
+      expected_label: Motor R Arm
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223917:
+    display_name: RU Strength/Movement
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223917
+      expected_label: RU Strength/Movement
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223918:
+    display_name: RL Strength/Movement
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223918
+      expected_label: RL Strength/Movement
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223919:
+    display_name: LU Strength/Movement
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223919
+      expected_label: LU Strength/Movement
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223920:
+    display_name: LL Strength/Movement
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223920
+      expected_label: LL Strength/Movement
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228401:
+    display_name: Pronator Drift
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228401
+      expected_label: Pronator Drift
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227988:
+    display_name: Pronator drift present
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 227988
+      expected_label: Pronator drift present
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229386:
+    display_name: Cerebellar - Finger -> Nose
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229386
+      expected_label: Cerebellar - Finger -> Nose
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229387:
+    display_name: Cerebellar - Heel -> Shin
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229387
+      expected_label: Cerebellar - Heel -> Shin
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229385:
+    display_name: Shoulder Shrug
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229385
+      expected_label: Shoulder Shrug
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228414:
+    display_name: Speech
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228414
+      expected_label: Speech
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223902:
+    display_name: Speech
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223902
+      expected_label: Speech
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228399:
+    display_name: Facial Droop
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228399
+      expected_label: Facial Droop
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228400:
+    display_name: Visual Field Cut
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228400
+      expected_label: Visual Field Cut
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229384:
+    display_name: Tongue
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229384
+      expected_label: Tongue
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229383:
+    display_name: Extraocular Movements
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229383
+      expected_label: Extraocular Movements
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223903:
+    display_name: Communication
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223903
+      expected_label: Communication
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228402:
+    display_name: Neurological Symptoms
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228402
+      expected_label: Neurological Symptoms
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223921:
+    display_name: Neuro Symptoms
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223921
+      expected_label: Neuro Symptoms
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223905:
+    display_name: Cough Reflex
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223905
+      expected_label: Cough Reflex
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223904:
+    display_name: Gag Reflex
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223904
+      expected_label: Gag Reflex
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228415:
+    display_name: Corneal Reflex Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228415
+      expected_label: Corneal Reflex Left
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228416:
+    display_name: Corneal Reflex Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228416
+      expected_label: Corneal Reflex Right
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224730:
+    display_name: Corneal Reflex Right
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224730
+      expected_label: Corneal Reflex Right
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224731:
+    display_name: Corneal Reflex Left
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224731
+      expected_label: Corneal Reflex Left
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224759:
+    display_name: LUE Sensation
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224759
+      expected_label: LUE Sensation
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224758:
+    display_name: RUE Sensation
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224758
+      expected_label: RUE Sensation
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223924:
+    display_name: RLE Sensation
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223924
+      expected_label: RLE Sensation
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224762:
+    display_name: LLE Sensation
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224762
+      expected_label: LLE Sensation
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223923:
+    display_name: Seizure Activity
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223923
+      expected_label: Seizure Activity
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228413:
+    display_name: Seizure Activity
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228413
+      expected_label: Seizure Activity
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223925:
+    display_name: Seizure Duration
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223925
+      expected_label: Seizure Duration
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223926:
+    display_name: 'Neuro Drain #1 Type'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 223926
+      expected_label: 'Neuro Drain #1 Type'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223931:
+    display_name: 'Neuro Drain #1 Status'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 223931
+      expected_label: 'Neuro Drain #1 Status'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223930:
+    display_name: 'Neuro Drain #1 Level'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 223930
+      expected_label: 'Neuro Drain #1 Level'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227985:
+    display_name: 'Neuro Drain #1 Landmark'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227985
+      expected_label: 'Neuro Drain #1 Landmark'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223932:
+    display_name: 'Neuro Drain #1 Drainage'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 223932
+      expected_label: 'Neuro Drain #1 Drainage'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223934:
+    display_name: Dorsal PedPulse R
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223934
+      expected_label: Dorsal PedPulse R
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223943:
+    display_name: Dorsal PedPulse L
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223943
+      expected_label: Dorsal PedPulse L
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223935:
+    display_name: PostTib. Pulses R
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223935
+      expected_label: PostTib. Pulses R
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223947:
+    display_name: PostTib. Pulses L
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223947
+      expected_label: PostTib. Pulses L
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223936:
+    display_name: Radial Pulse R
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223936
+      expected_label: Radial Pulse R
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223948:
+    display_name: Radial Pulse L
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223948
+      expected_label: Radial Pulse L
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223938:
+    display_name: Ulnar Pulse R
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223938
+      expected_label: Ulnar Pulse R
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223945:
+    display_name: Femoral Pulse L
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223945
+      expected_label: Femoral Pulse L
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223949:
+    display_name: Ulnar Pulse L
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223949
+      expected_label: Ulnar Pulse L
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223940:
+    display_name: Femoral Pulse R
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223940
+      expected_label: Femoral Pulse R
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223941:
+    display_name: Popliteal Pulse R
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223941
+      expected_label: Popliteal Pulse R
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223946:
+    display_name: Popliteal Pulse L
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223946
+      expected_label: Popliteal Pulse L
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223939:
+    display_name: Brachial Pulse R
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223939
+      expected_label: Brachial Pulse R
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223944:
+    display_name: Brachial Pulse L
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223944
+      expected_label: Brachial Pulse L
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224771:
+    display_name: RLE Temp
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224771
+      expected_label: RLE Temp
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223979:
+    display_name: RLE Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223979
+      expected_label: RLE Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224767:
+    display_name: RUE Temp
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224767
+      expected_label: RUE Temp
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223976:
+    display_name: RUE Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223976
+      expected_label: RUE Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224773:
+    display_name: LLE Temp
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224773
+      expected_label: LLE Temp
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223983:
+    display_name: LLE Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223983
+      expected_label: LLE Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224769:
+    display_name: LUE Temp
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224769
+      expected_label: LUE Temp
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223982:
+    display_name: LUE Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223982
+      expected_label: LUE Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223942:
+    display_name: Graft/Flap Pulse
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223942
+      expected_label: Graft/Flap Pulse
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224803:
+    display_name: AV Fistula L Bruit
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224803
+      expected_label: AV Fistula L Bruit
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224804:
+    display_name: AV Fistula L Thrill
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224804
+      expected_label: AV Fistula L Thrill
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224800:
+    display_name: AV Fistula R Bruit
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224800
+      expected_label: AV Fistula R Bruit
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224801:
+    display_name: AV Fistula R Thrill
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224801
+      expected_label: AV Fistula R Thrill
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224003:
+    display_name: Abdominal Assessment
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224003
+      expected_label: Abdominal Assessment
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223999:
+    display_name: Oral Cavity
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223999
+      expected_label: Oral Cavity
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224004:
+    display_name: Bowel Sounds
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224004
+      expected_label: Bowel Sounds
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224005:
+    display_name: Flatus
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224005
+      expected_label: Flatus
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224794:
+    display_name: Stool Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224794
+      expected_label: Stool Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224011:
+    display_name: Stool Consistency
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224011
+      expected_label: Stool Consistency
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224013:
+    display_name: Stool Guaiac
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224013
+      expected_label: Stool Guaiac
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224006:
+    display_name: Emesis Appearance
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224006
+      expected_label: Emesis Appearance
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227585:
+    display_name: GI Guaiac
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 227585
+      expected_label: GI Guaiac
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224797:
+    display_name: Ostomy Appearance
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224797
+      expected_label: Ostomy Appearance
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224015:
+    display_name: Urine Source
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224015
+      expected_label: Urine Source
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224016:
+    display_name: Urine Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224016
+      expected_label: Urine Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224876:
+    display_name: Urine Appearance
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224876
+      expected_label: Urine Appearance
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224001:
+    display_name: Diet Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224001
+      expected_label: Diet Type
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224785:
+    display_name: 'GI #1 Tube Type'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224785
+      expected_label: 'GI #1 Tube Type'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224007:
+    display_name: 'GI #1 Intub Site'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224007
+      expected_label: 'GI #1 Intub Site'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224786:
+    display_name: 'GI #1 Tube Status'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224786
+      expected_label: 'GI #1 Tube Status'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224009:
+    display_name: 'GI #1 Tube Drainage'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224009
+      expected_label: 'GI #1 Tube Drainage'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224788:
+    display_name: 'GI #2 Tube Type'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224788
+      expected_label: 'GI #2 Tube Type'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224441:
+    display_name: 'GI #2 Intub Site'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224441
+      expected_label: 'GI #2 Intub Site'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224789:
+    display_name: 'GI #2 Tube Status'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224789
+      expected_label: 'GI #2 Tube Status'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224445:
+    display_name: 'GI #2 Tube Drainage'
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224445
+      expected_label: 'GI #2 Tube Drainage'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224796:
+    display_name: Ostomy
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224796
+      expected_label: Ostomy
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224017:
+    display_name: GU Catheter Size
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224017
+      expected_label: GU Catheter Size
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229354:
+    display_name: Foley Cath Insertion Location
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 229354
+      expected_label: Foley Cath Insertion Location
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224026:
+    display_name: Skin Integrity
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224026
+      expected_label: Skin Integrity
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224027:
+    display_name: Skin Temperature
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224027
+      expected_label: Skin Temperature
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224860:
+    display_name: Skin Condition
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224860
+      expected_label: Skin Condition
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224028:
+    display_name: Skin Color
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224028
+      expected_label: Skin Color
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229868:
+    display_name: Risk Factors for Pressure Injury
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229868
+      expected_label: Risk Factors for Pressure Injury
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229865:
+    display_name: No Pressure Injury Present
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229865
+      expected_label: No Pressure Injury Present
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229864:
+    display_name: Pressure Injury Location
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229864
+      expected_label: Pressure Injury Location
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224031:
+    display_name: Edema Location
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224031
+      expected_label: Edema Location
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224862:
+    display_name: Edema Amount
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224862
+      expected_label: Edema Amount
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224086:
+    display_name: Activity Tolerance
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224086
+      expected_label: Activity Tolerance
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228868:
+    display_name: Assistance
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 228868
+      expected_label: Assistance
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223781:
+    display_name: Pain Present
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223781
+      expected_label: Pain Present
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223783:
+    display_name: Pain Location
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223783
+      expected_label: Pain Location
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223782:
+    display_name: Pain Type
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223782
+      expected_label: Pain Type
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223784:
+    display_name: Pain Cause
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223784
+      expected_label: Pain Cause
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223796:
+    display_name: Untoward Effect
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223796
+      expected_label: Untoward Effect
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227120:
+    display_name: Motor Deficit
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 227120
+      expected_label: Motor Deficit
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223797:
+    display_name: Sensory Level
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223797
+      expected_label: Sensory Level
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223791:
+    display_name: Pain Level
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223791
+      expected_label: Pain Level
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224409:
+    display_name: Pain Level Response
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 224409
+      expected_label: Pain Level Response
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_223753:
+    display_name: Riker-SAS Scale
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 223753
+      expected_label: Riker-SAS Scale
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229691:
+    display_name: CPOT-Muscle Tension (CPOTb)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229691
+      expected_label: CPOT-Muscle Tension (CPOTb)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229695:
+    display_name: CPOT-Vocalization (CPOTb)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229695
+      expected_label: CPOT-Vocalization (CPOTb)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229696:
+    display_name: CPOT-Body Movements (CPOTb)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229696
+      expected_label: CPOT-Body Movements (CPOTb)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229698:
+    display_name: CPOT-Facial Expression (CPOTb)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229698
+      expected_label: CPOT-Facial Expression (CPOTb)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229692:
+    display_name: CPOT-Muscle Tension (CPOTa)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229692
+      expected_label: CPOT-Muscle Tension (CPOTa)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229694:
+    display_name: CPOT-Vocalization (CPOTa)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229694
+      expected_label: CPOT-Vocalization (CPOTa)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229697:
+    display_name: CPOT-Body Movements (CPOTa)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229697
+      expected_label: CPOT-Body Movements (CPOTa)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_229699:
+    display_name: CPOT-Facial Expression (CPOTa)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: physical_assessment
+    sources:
+    - table: chartevents
+      itemid: 229699
+      expected_label: CPOT-Facial Expression (CPOTa)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224054:
+    display_name: Braden Sensory Perception
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: recorded_ordinal_score
+    sources:
+    - table: chartevents
+      itemid: 224054
+      expected_label: Braden Sensory Perception
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: score
+        unit: '1'
+        minimum: 1
+        maximum: 4
+  chart_224057:
+    display_name: Braden Mobility
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: recorded_ordinal_score
+    sources:
+    - table: chartevents
+      itemid: 224057
+      expected_label: Braden Mobility
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: score
+        unit: '1'
+        minimum: 1
+        maximum: 4
+  chart_224055:
+    display_name: Braden Moisture
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: recorded_ordinal_score
+    sources:
+    - table: chartevents
+      itemid: 224055
+      expected_label: Braden Moisture
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: score
+        unit: '1'
+        minimum: 1
+        maximum: 4
+  chart_224056:
+    display_name: Braden Activity
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: recorded_ordinal_score
+    sources:
+    - table: chartevents
+      itemid: 224056
+      expected_label: Braden Activity
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: score
+        unit: '1'
+        minimum: 1
+        maximum: 4
+  chart_224058:
+    display_name: Braden Nutrition
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: recorded_ordinal_score
+    sources:
+    - table: chartevents
+      itemid: 224058
+      expected_label: Braden Nutrition
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: score
+        unit: '1'
+        minimum: 1
+        maximum: 4
+  chart_224059:
+    display_name: Braden Friction/Shear
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: recorded_ordinal_score
+    sources:
+    - table: chartevents
+      itemid: 224059
+      expected_label: Braden Friction/Shear
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: score
+        unit: '1'
+        minimum: 1
+        maximum: 3
+  chart_229321:
+    display_name: Activity / Mobility (JH-HLM)
+    value_type: mixed
+    canonical_unit: '1'
+    mapping_status: candidate
+    semantic_class: recorded_ordinal_score
+    sources:
+    - table: chartevents
+      itemid: 229321
+      expected_label: Activity / Mobility (JH-HLM)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: score
+        unit: '1'
+        minimum: 1
+        maximum: 8
+  chart_225059:
+    display_name: Past medical history
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225059
+      expected_label: Past medical history
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225811:
+    display_name: CV - past medical history
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225811
+      expected_label: CV - past medical history
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225126:
+    display_name: Dialysis patient
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225126
+      expected_label: Dialysis patient
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227687:
+    display_name: Tobacco Use History
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 227687
+      expected_label: Tobacco Use History
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225106:
+    display_name: ETOH
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225106
+      expected_label: ETOH
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225087:
+    display_name: Visual / hearing deficit
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225087
+      expected_label: Visual / hearing deficit
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225118:
+    display_name: Difficulty swallowing
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225118
+      expected_label: Difficulty swallowing
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225120:
+    display_name: Appetite
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225120
+      expected_label: Appetite
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225101:
+    display_name: Use of assistive devices
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225101
+      expected_label: Use of assistive devices
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225092:
+    display_name: Self ADL
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225092
+      expected_label: Self ADL
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225097:
+    display_name: Balance
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225097
+      expected_label: Balance
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225094:
+    display_name: History of slips / falls
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 225094
+      expected_label: History of slips / falls
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228649:
+    display_name: Pressure Ulcer Present
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 228649
+      expected_label: Pressure Ulcer Present
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228236:
+    display_name: Insulin pump
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: charted_history
+    sources:
+    - table: chartevents
+      itemid: 228236
+      expected_label: Insulin pump
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224089:
+    display_name: Anti Embolic Device
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224089
+      expected_label: Anti Embolic Device
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_225054:
+    display_name: Anti Embolic Device Status
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 225054
+      expected_label: Anti Embolic Device Status
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224088:
+    display_name: Pressure Reducing Device
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224088
+      expected_label: Pressure Reducing Device
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224087:
+    display_name: Therapeutic Bed
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224087
+      expected_label: Therapeutic Bed
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227945:
+    display_name: Restraint (Non-violent)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227945
+      expected_label: Restraint (Non-violent)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_227948:
+    display_name: Restraint Device (Non-violent)
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227948
+      expected_label: Restraint Device (Non-violent)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224289:
+    display_name: Arterial line Site Appear
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224289
+      expected_label: Arterial line Site Appear
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224291:
+    display_name: Arterial line Waveform Appear
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 224291
+      expected_label: Arterial line Waveform Appear
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228011:
+    display_name: 18 G Phlebitis Scale
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 228011
+      expected_label: 18 G Phlebitis Scale
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228012:
+    display_name: 18 G Infiltration Scale
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 228012
+      expected_label: 18 G Infiltration Scale
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228013:
+    display_name: 20 G Phlebitis Scale
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 228013
+      expected_label: 20 G Phlebitis Scale
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_228014:
+    display_name: 20 G Infiltration Scale
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 228014
+      expected_label: 20 G Infiltration Scale
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+  chart_224697:
+    display_name: Mean Airway Pressure
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224697
+      expected_label: Mean Airway Pressure
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id001
+        kind: unit
+        unit: cmH2O
+  chart_224695:
+    display_name: Peak Insp. Pressure
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224695
+      expected_label: Peak Insp. Pressure
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_224701:
+    display_name: PSV Level
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224701
+      expected_label: PSV Level
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_224702:
+    display_name: PCV Level
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224702
+      expected_label: PCV Level
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_227187:
+    display_name: Pinsp (Draeger only)
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227187
+      expected_label: Pinsp (Draeger only)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_224746:
+    display_name: Transpulmonary Pressure (Exp. Hold)
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224746
+      expected_label: Transpulmonary Pressure (Exp. Hold)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_224747:
+    display_name: Transpulmonary Pressure (Insp. Hold)
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224747
+      expected_label: Transpulmonary Pressure (Insp. Hold)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_229663:
+    display_name: Pinsp (Hamilton)
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 229663
+      expected_label: Pinsp (Hamilton)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_224417:
+    display_name: Cuff Pressure
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224417
+      expected_label: Cuff Pressure
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_227579:
+    display_name: BiPap EPAP
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227579
+      expected_label: BiPap EPAP
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_227580:
+    display_name: BiPap IPAP
+    value_type: numeric
+    canonical_unit: cmH2O
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227580
+      expected_label: BiPap IPAP
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id001
+  chart_224738:
+    display_name: Inspiratory Time
+    value_type: numeric
+    canonical_unit: s
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224738
+      expected_label: Inspiratory Time
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id002
+        kind: unit
+        unit: s
+  chart_229660:
+    display_name: RCexp (Measured Time Constant)
+    value_type: numeric
+    canonical_unit: s
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 229660
+      expected_label: RCexp (Measured Time Constant)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id002
+  chart_224421:
+    display_name: Spont Vt
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224421
+      expected_label: Spont Vt
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id003
+        kind: unit
+        unit: mL
+  chart_224418:
+    display_name: Cuff Volume (mL)
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224418
+      expected_label: Cuff Volume (mL)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id003
+  chart_223872:
+    display_name: Inspired Gas Temp.
+    value_type: numeric
+    canonical_unit: degC
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 223872
+      expected_label: Inspired Gas Temp.
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: unit
+        unit: degC
+  chart_220245:
+    display_name: CO2 production
+    value_type: numeric
+    canonical_unit: mL/min
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 220245
+      expected_label: CO2 production
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: unit
+        unit: mL/min
+  chart_227581:
+    display_name: BiPap bpm (S/T -Back up)
+    value_type: numeric
+    canonical_unit: bpm
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227581
+      expected_label: BiPap bpm (S/T -Back up)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: unit
+        unit: bpm
+  chart_220074:
+    display_name: Central Venous Pressure
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 220074
+      expected_label: Central Venous Pressure
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id004
+        kind: unit
+        unit: mmHg
+  chart_220059:
+    display_name: Pulmonary Artery Pressure systolic
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 220059
+      expected_label: Pulmonary Artery Pressure systolic
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id004
+  chart_220060:
+    display_name: Pulmonary Artery Pressure diastolic
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 220060
+      expected_label: Pulmonary Artery Pressure diastolic
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id004
+  chart_220061:
+    display_name: Pulmonary Artery Pressure mean
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 220061
+      expected_label: Pulmonary Artery Pressure mean
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id004
+  chart_220088:
+    display_name: Cardiac Output (thermodilution)
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 220088
+      expected_label: Cardiac Output (thermodilution)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id005
+        kind: unit
+        unit: L/min
+  chart_224842:
+    display_name: Cardiac Output (CCO)
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224842
+      expected_label: Cardiac Output (CCO)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id005
+  chart_227543:
+    display_name: CO (Arterial)
+    value_type: numeric
+    canonical_unit: L/min
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227543
+      expected_label: CO (Arterial)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id005
+  chart_223772:
+    display_name: SvO2
+    value_type: numeric
+    canonical_unit: '%'
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 223772
+      expected_label: SvO2
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id006
+        kind: unit
+        unit: '%'
+  chart_227546:
+    display_name: SVV (Arterial)
+    value_type: numeric
+    canonical_unit: '%'
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227546
+      expected_label: SVV (Arterial)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id006
+  chart_227547:
+    display_name: SV (Arterial)
+    value_type: numeric
+    canonical_unit: mL/beat
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227547
+      expected_label: SV (Arterial)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: unit
+        unit: mL/beat
+  chart_220765:
+    display_name: Intra Cranial Pressure
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 220765
+      expected_label: Intra Cranial Pressure
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id007
+        kind: unit
+        unit: mmHg
+  chart_227066:
+    display_name: Cerebral Perfusion Pressure
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227066
+      expected_label: Cerebral Perfusion Pressure
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id007
+  chart_230106:
+    display_name: Pupil Size - Diff
+    value_type: numeric
+    canonical_unit: mm
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 230106
+      expected_label: Pupil Size - Diff
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: unit
+        unit: mm
+  chart_226329:
+    display_name: Blood Temperature CCO (C)
+    value_type: numeric
+    canonical_unit: degC
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 226329
+      expected_label: Blood Temperature CCO (C)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id008
+        kind: unit
+        unit: degC
+  chart_227632:
+    display_name: 'Arctic Sun/Alsius Temp #1 C'
+    value_type: numeric
+    canonical_unit: degC
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227632
+      expected_label: 'Arctic Sun/Alsius Temp #1 C'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id008
+  chart_227634:
+    display_name: 'Arctic Sun/Alsius Temp #2 C'
+    value_type: numeric
+    canonical_unit: degC
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 227634
+      expected_label: 'Arctic Sun/Alsius Temp #2 C'
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id008
+  chart_229371:
+    display_name: Bladder Scan Estimate
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 229371
+      expected_label: Bladder Scan Estimate
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: unit
+        unit: mL
+  chart_224309:
+    display_name: Assisted Systole
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224309
+      expected_label: Assisted Systole
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: &id009
+        kind: unit
+        unit: mmHg
+  chart_224652:
+    display_name: Unassisted Systole
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224652
+      expected_label: Unassisted Systole
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id009
+  chart_224310:
+    display_name: Augmented Diastole
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224310
+      expected_label: Augmented Diastole
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id009
+  chart_224654:
+    display_name: PAEDP
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224654
+      expected_label: PAEDP
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id009
+  chart_224311:
+    display_name: BAEDP
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 224311
+      expected_label: BAEDP
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id009
+  chart_228866:
+    display_name: Plateau Pressure (IABP)
+    value_type: numeric
+    canonical_unit: mmHg
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 228866
+      expected_label: Plateau Pressure (IABP)
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule: *id009
+  chart_226499:
+    display_name: Hemodialysis Output
+    value_type: numeric
+    canonical_unit: mL
+    mapping_status: candidate
+    semantic_class: recorded_measurement
+    sources:
+    - table: chartevents
+      itemid: 226499
+      expected_label: Hemodialysis Output
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+      chart_release_rule:
+        kind: unit
+        unit: mL
+  chart_227980:
+    display_name: Intra Aortic Balloon Pump Setting
+    value_type: mixed
+    canonical_unit: null
+    mapping_status: candidate
+    semantic_class: treatment_device
+    sources:
+    - table: chartevents
+      itemid: 227980
+      expected_label: Intra Aortic Balloon Pump Setting
+      conversion: unverified
+      reference_concepts: []
+      chart_expansion_v1: true
+release: lab_integration_v1

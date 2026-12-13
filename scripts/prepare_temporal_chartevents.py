@@ -77,6 +77,15 @@ def main() -> None:
     )
 
     parser.add_argument(
+        "--input-file", type=Path,
+        help="Override legacy CSV with a CSV or Parquet source",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path,
+        help="Separate output directory (required with --input-file)",
+    )
+
+    parser.add_argument(
         "--overwrite",
         action="store_true",
     )
@@ -88,11 +97,15 @@ def main() -> None:
             "chunksize must be positive"
         )
 
-    input_path = (
-        args.mimic_root
-        / "icu"
-        / "chartevents.csv"
-    )
+    if args.input_file is not None and args.output_dir is None:
+        parser.error("--input-file requires --output-dir to protect legacy results")
+
+    input_path = args.input_file or (args.mimic_root / "icu" / "chartevents.csv")
+    if not input_path.is_file():
+        raise FileNotFoundError(input_path)
+    input_format = input_path.suffix.lower()
+    if input_format not in {".csv", ".parquet"}:
+        parser.error("Input must be .csv or .parquet")
 
     cohort_dir = (
         args.mimic_root
@@ -108,9 +121,9 @@ def main() -> None:
         cohort_dir / "cohort.parquet"
     )
 
-    output_dir = (
-        cohort_dir / "chartevents"
-    )
+    output_dir = args.output_dir or (cohort_dir / "chartevents")
+    if args.input_file is not None and output_dir.resolve() == (cohort_dir / "chartevents").resolve():
+        parser.error("Explicit input must not use the legacy output directory")
 
     output_dir.mkdir(
         parents=True,
@@ -193,10 +206,9 @@ def main() -> None:
         KEY_COLUMNS + ["icu_intime"]
     ]
 
-    header = pd.read_csv(
-        input_path,
-        nrows=0,
-    ).columns.tolist()
+    parquet_file = pq.ParquetFile(input_path) if input_format == ".parquet" else None
+    header = (parquet_file.schema_arrow.names if parquet_file is not None
+              else pd.read_csv(input_path, nrows=0).columns.tolist())
 
     missing = (
         set(CSV_DTYPES) - set(header)
@@ -261,11 +273,19 @@ def main() -> None:
 
     print("Chunk size:", args.chunksize)
 
-    reader = pd.read_csv(
-        input_path,
-        chunksize=args.chunksize,
-        dtype=CSV_DTYPES,
-    )
+    if parquet_file is None:
+        reader = pd.read_csv(input_path, chunksize=args.chunksize, dtype=CSV_DTYPES)
+    else:
+        # Match the legacy nullable column types. Keep timestamps as native
+        # datetimes to avoid lossy or ambiguous string parsing.
+        parquet_dtypes = {k: v for k, v in CSV_DTYPES.items()
+                          if k not in {"charttime", "storetime"}}
+        for name in ("charttime", "storetime"):
+            if not pa.types.is_timestamp(parquet_file.schema_arrow.field(name).type):
+                raise ValueError(f"Expected native Parquet timestamp: {name}")
+        reader = (batch.to_pandas(types_mapper=lambda typ: pd.Int64Dtype()
+                  if pa.types.is_int64(typ) else None).astype(parquet_dtypes)
+                  for batch in parquet_file.iter_batches(batch_size=args.chunksize))
 
     try:
 
@@ -513,6 +533,9 @@ def main() -> None:
         if proxy_writer is not None:
             proxy_writer.close()
 
+    if parquet_file is not None and total_scanned != parquet_file.metadata.num_rows:
+        raise RuntimeError("Parquet input row count mismatch")
+
     if total_selected == 0:
         raise RuntimeError(
             "No matching chart events found"
@@ -615,6 +638,7 @@ def main() -> None:
 
     summary = {
         "source_file": str(input_path),
+        "source_format": input_format.lstrip("."),
 
         "cohort_file": str(cohort_path),
 
@@ -712,6 +736,8 @@ def main() -> None:
         print(path)
 
     print(
+        "\nPRE-4.3b expanded temporal chart-event preparation: PASS"
+        if args.input_file is not None else
         "\nP2.5 temporal chart-event preparation: PASS"
     )
 
